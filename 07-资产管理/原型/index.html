@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资产管理模块 · 原型导航 · 英莱达资产管理系统</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  /* 页面级补充样式：封面分组 */
+  .cover{justify-content:flex-start}
+  .grp{width:100%;max-width:880px;margin-top:34px}
+  .grp .gt{font-size:13px;color:#7d92b8;letter-spacing:2px;display:flex;align-items:center;gap:12px}
+  .grp .gt::after{content:"";flex:1;height:1px;background:#24365c}
+  .grp .cards{margin-top:14px;justify-content:flex-start}
+  .cover .cd{width:262px}
+</style>
+</head>
+<body>
+<div class="cover">
+  <h1>资产管理模块 · 原型（待开发）</h1>
+  <div class="sub">英莱达资产管理系统 · 主管按片区管理资产：片区自有资产 / 公共区域资产 / 房间资产设施</div>
+
+  <!-- PC 管理后台 -->
+  <div class="grp">
+    <div class="gt">PC 管理后台</div>
+    <div class="cards">
+      <div class="cd" onclick="location.href='pc-asset-list.html'">
+        <h3>资产台账</h3>
+        <p>按片区维度汇总资产：片区公共资产、各房源房间资产设施；支持按片区 / 业态 / 资产类别筛选与详情查看。</p>
+        <div class="go">打开页面 →</div>
+      </div>
+      <div class="cd" onclick="location.href='pc-asset-list.html'">
+        <h3>房间资产设施</h3>
+        <p>房间级资产清单（空调 / 热水器 / 床 / 衣柜 / 卫浴等），验收定责、损坏登记、按房间查看。</p>
+        <div class="go">打开页面 →</div>
+      </div>
+      <div class="cd" onclick="location.href='pc-asset-list.html'">
+        <h3>公共区域资产</h3>
+        <p>大堂 / 公区 / 设备间等公共资产登记与巡检；与房间资产分开管理。</p>
+        <div class="go">打开页面 →</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 移动管理端 -->
+  <div class="grp">
+    <div class="gt">移动管理端（微信小程序）</div>
+    <div class="cards">
+      <div class="cd" onclick="location.href='m-admin-asset-home.html'">
+        <h3>资产管理首页</h3>
+        <p>当前片区资产概况 + 功能宫格（资产台账 / 公共区域 / 房间资产），现场办公入口。</p>
+        <div class="go">打开页面 →</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">共享设计系统：02-需求设计/00-整体需求/主页原型/assets/app.css</div>
+</div>
+</body>
+</html>

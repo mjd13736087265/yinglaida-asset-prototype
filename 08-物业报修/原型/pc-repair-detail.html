@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>报修详情 · 物业服务（报修） · 英莱达资产管理系统</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  .info{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line2);border:1px solid var(--line2);border-radius:var(--r-md);overflow:hidden}
+  .info .it{background:var(--panel);padding:13px 16px}
+  .info .it .k{font-size:12px;color:var(--ink3)}
+  .info .it .v{font-size:14px;margin-top:3px;font-weight:500}
+  .info .it .v.num{font-weight:700}
+  /* 派单/处理操作条 */
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+  .btn{height:38px;padding:0 18px;border:none;border-radius:9px;background:var(--brand);color:#fff;font-size:13.5px;cursor:pointer;font-weight:500}
+  .btn.ghost{background:var(--panel);color:var(--ink2);border:1px solid var(--line)}
+  .btn.warn{background:var(--orange);color:#fff}
+  .btn.green{background:var(--green);color:#fff}
+  .sel{height:38px;border:1px solid var(--line);border-radius:9px;padding:0 12px;font-size:13.5px;color:var(--ink);background:var(--panel);min-width:160px}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ========== 左侧导航（共享组件 nav.js 渲染） ========== -->
+  <aside class="sidebar" id="amsNav" data-active="repair-dispatch" data-ver="V1.3 原型 · 本期范围：物业报修（2026-09-26）"></aside>
+
+  <!-- ========== 主区域 ========== -->
+  <div class="main">
+
+    <header class="topbar">
+      <div class="crumb"><span>物业服务（报修）/ 报修工单 / </span>BX-XQ05-2026-0041</div>
+      <div class="right">
+        <div class="scope">
+          片区范围：全部片区
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="avatar">陈</span>
+          <span style="color:var(--ink)">陈志远 · 运营主管</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- 基本信息 -->
+      <div class="info">
+        <div class="it"><div class="k">报修单号</div><div class="v num">BX-XQ05-2026-0041</div></div>
+        <div class="it"><div class="k">类型</div><div class="v">公共报修</div></div>
+        <div class="it"><div class="k">状态</div><div class="v"><span class="tag blue">处理中</span></div></div>
+        <div class="it"><div class="k">报修地点</div><div class="v">滨江 3栋 1F 电梯厅</div></div>
+        <div class="it"><div class="k">报修人</div><div class="v">张女士 · 138****6021</div></div>
+        <div class="it"><div class="k">提交时间</div><div class="v num">09-24 09:10</div></div>
+      </div>
+
+      <!-- 描述 + 照片 -->
+      <div class="panel" style="margin-top:16px">
+        <div class="ph"><h3>报修内容</h3></div>
+        <div class="pb">
+          <div style="font-size:14px;line-height:1.7">电梯厅主照明灯不亮，晚间通行存在安全隐患，已用手机照明临时处置，请尽快安排维修。</div>
+          <div class="up" style="display:flex;gap:10px;margin-top:12px">
+            <div style="width:92px;height:92px;border-radius:10px;background:linear-gradient(135deg,#48566f,#2c3650);display:flex;align-items:center;justify-content:center;color:#cdd6ea;font-size:12px">现场照片</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 进度时间线 -->
+      <div class="panel" style="margin-top:16px">
+        <div class="ph"><h3>处理进度</h3></div>
+        <div class="pb">
+          <div class="tl-flow">
+            <div class="tfi done"><span class="pt"></span><div class="bd">
+              <div class="tt">报修提交<span class="who num">09-24 09:10</span></div>
+              <div class="ts">张女士 提交公共报修：滨江 3栋 1F 电梯厅 灯不亮</div>
+            </div></div>
+            <div class="tfi done"><span class="pt"></span><div class="bd">
+              <div class="tt">已派单<span class="who num">09-24 10:30</span></div>
+              <div class="ts">运营主管 陈志远 派给维修师傅 王建国（公共维修组）</div>
+            </div></div>
+            <div class="tfi cur"><span class="pt"></span><div class="bd">
+              <div class="tt">处理中<span class="who num">09-24 14:05</span></div>
+              <div class="ts">王建国 已到场核查：LED 平板灯电源驱动故障，待配件到货后更换（预计 09-25 完成）</div>
+            </div></div>
+            <div class="tfi"><span class="pt"></span><div class="bd">
+              <div class="tt" style="color:var(--ink3)">已完成</div>
+              <div class="ts">待师傅更换配件并提交结果</div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 操作条 -->
+      <div class="bar">
+        <span style="font-size:13px;color:var(--ink2)">派单给：</span>
+        <select class="sel"><option>王建国（公共维修组）</option><option>李师傅（水电维修组）</option><option>赵师傅（家电维修组）</option></select>
+        <button class="btn">改派</button>
+        <button class="btn green">标记完成</button>
+        <button class="btn warn">升级紧急</button>
+        <button class="btn ghost">关闭工单</button>
+      </div>
+
+      <p style="margin-top:14px"><span class="note">进度与时间线由移动管理端师傅处理页同步回填；本页可派单/改派/标记完成，结果状态实时回写用户端「我的报修」</span></p>
+
+    </div>
+  </div>
+</div>
+
+<script src="../../00-整体需求/主页原型/assets/nav.js"></script>
+</body>
+</html>

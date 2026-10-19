@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资产总览 · 资产管理 · 英莱达资产管理系统</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar" id="amsNav" data-active="asset-home" data-ver="V1.4 原型 · 本期范围：资产管理（2026-09-26）"></aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb"><span>资产管理 / </span>资产总览</div>
+      <div class="right">
+        <div class="scope">
+          片区范围：滨江片区
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="avatar">陈</span>
+          <span style="color:var(--ink)">陈志远 · 资产主管</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <p style="margin-bottom:16px"><span class="note">资产主管视角：按所属片区查看公共区域与房间内的资产设施，每台设施可登记维修记录；报修工单维修时可关联设施并联动登记</span></p>
+
+      <div class="row">
+        <div class="panel" style="flex:1">
+          <div class="ph"><h3>资产总数</h3></div>
+          <div class="pb"><div style="font-size:30px;font-weight:700;color:var(--brand)">312<small style="font-size:14px;color:var(--ink3)"> 项</small></div></div>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="ph"><h3>公共区域</h3></div>
+          <div class="pb"><div style="font-size:30px;font-weight:700">86<small style="font-size:14px;color:var(--ink3)"> 项</small></div></div>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="ph"><h3>房间资产</h3></div>
+          <div class="pb"><div style="font-size:30px;font-weight:700">226<small style="font-size:14px;color:var(--ink3)"> 项</small></div></div>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="ph"><h3>待维修</h3></div>
+          <div class="pb"><div style="font-size:30px;font-weight:700;color:var(--orange)">9<small style="font-size:14px;color:var(--ink3)"> 项</small></div></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:16px">
+        <div class="panel" style="flex:2">
+          <div class="ph"><h3>功能入口</h3></div>
+          <div class="pb">
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <a class="btn ghost" href="pc-asset-list.html" style="text-decoration:none">资产台账</a>
+              <a class="btn ghost" href="pc-asset-list.html" style="text-decoration:none">公共区域资产</a>
+              <a class="btn ghost" href="pc-asset-list.html" style="text-decoration:none">房间资产</a>
+              <a class="btn ghost" href="pc-asset-repair-list.html" style="text-decoration:none">维修记录</a>
+            </div>
+          </div>
+        </div>
+        <div class="panel" style="flex:1">
+          <div class="ph"><h3>待维修提醒</h3><span class="tag warn">9 项</span></div>
+          <div class="pb">
+            <div class="wi">
+              <div class="row"><div><div class="k">楼层主照明</div><div class="v">滨江3栋 1F 电梯厅</div></div></div>
+              <div class="row"><div><div class="k">客梯A 门锁</div><div class="v">滨江3栋 1F 电梯厅</div></div></div>
+              <div class="row"><div><div class="k">充电桩#2</div><div class="v">地下车库 B1</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../00-整体需求/主页原型/assets/nav.js"></script>
+</body>
+</html>

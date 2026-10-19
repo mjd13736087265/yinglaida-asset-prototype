@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>师傅处理 · 物业服务（报修） · 英莱达资产管理系统</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  /* 工单信息卡 */
+  .wi{display:flex;flex-direction:column;gap:8px}
+  .wi .row{display:flex;gap:24px;flex-wrap:wrap}
+  .wi .k{font-size:12.5px;color:var(--ink3)}
+  .wi .v{font-size:14px;color:var(--ink);font-weight:500}
+  /* 进度时间轴 */
+  .steps{display:flex;gap:0;margin:6px 0 4px}
+  .steps .st{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;position:relative}
+  .steps .st::before{content:'';position:absolute;top:13px;left:-50%;width:100%;height:2px;background:var(--line2);z-index:0}
+  .steps .st:first-child::before{display:none}
+  .steps .st .dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel);border:2px solid var(--line);color:var(--ink3);font-size:12px;z-index:1;position:relative}
+  .steps .st.done .dot{background:var(--green);border-color:var(--green);color:#fff}
+  .steps .st.cur .dot{background:var(--brand);border-color:var(--brand);color:#fff}
+  .steps .st .lb{font-size:12px;color:var(--ink2)}
+  .steps .st.done .lb,.steps .st.cur .lb{color:var(--ink)}
+  /* 上传占位 */
+  .up{display:flex;gap:10px;flex-wrap:wrap}
+  .up .box{width:84px;height:84px;border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink3);font-size:12px;cursor:pointer;background:var(--panel)}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field .lab{font-size:13px;color:var(--ink2);font-weight:500}
+  .acts{display:flex;gap:12px;margin-top:6px}
+  .btn{height:40px;padding:0 22px;border:none;border-radius:9px;background:var(--brand);color:#fff;font-size:14px;cursor:pointer;font-weight:500}
+  .btn.ghost{background:var(--panel);color:var(--ink2);border:1px solid var(--line)}
+  /* 关联资产设施（多选填报） */
+  .pick{display:flex;gap:8px;margin-bottom:10px}
+  .pick select{flex:1}
+  .aref{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .aref .nm{flex:0 0 140px;font-size:13.5px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .aref .inp{flex:1;height:36px}
+  .aref .amt{flex:0 0 120px}
+  .aref .rm{flex:0 0 auto;width:30px;height:30px;border:none;background:var(--red-bg);color:var(--red);border-radius:7px;cursor:pointer;font-size:16px;line-height:1}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ========== 左侧导航（共享组件 nav.js 渲染） ========== -->
+  <aside class="sidebar" id="amsNav" data-active="repair-handle" data-ver="V1.3 原型 · 本期范围：物业报修（2026-09-26）"></aside>
+
+  <!-- ========== 主区域 ========== -->
+  <div class="main">
+
+    <!-- 顶栏 -->
+    <header class="topbar">
+      <div class="crumb"><span>物业服务（报修）/ </span>师傅处理 · BX-XQ05-2026-0041</div>
+      <div class="right">
+        <div class="scope">
+          片区范围：全部片区
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="avatar">王</span>
+          <span style="color:var(--ink)">王建国 · 维修师傅</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 内容区 -->
+    <div class="content">
+
+      <p style="margin-bottom:16px"><span class="note">师傅处理（维修人视角）：在此变更维修进度并同步结果给租户与调度；进度含 待维修 → 已接单 → 维修中 → 已完成</span></p>
+
+      <div class="row">
+        <!-- 工单信息 -->
+        <div class="panel" style="flex:1;min-width:0">
+          <div class="ph"><h3>工单信息</h3><span class="tag blue">维修中</span></div>
+          <div class="pb">
+            <div class="wi">
+              <div class="row">
+                <div><div class="k">单号</div><div class="v num">BX-XQ05-2026-0041</div></div>
+                <div><div class="k">类型</div><div class="v">公共报修</div></div>
+                <div><div class="k">地点</div><div class="v">滨江 3栋 1F 电梯厅</div></div>
+              </div>
+              <div class="row">
+                <div><div class="k">报修人</div><div class="v">张女士</div></div>
+                <div><div class="k">联系电话</div><div class="v num">138****6021</div></div>
+                <div><div class="k">紧急程度</div><div class="v">普通</div></div>
+              </div>
+              <div class="row">
+                <div><div class="k">期望上门</div><div class="v">立即维修</div></div>
+                <div><div class="k">派单人</div><div class="v">陈志远</div></div>
+                <div><div class="k">提交时间</div><div class="v num">09-24 09:10</div></div>
+              </div>
+              <div><div class="k">问题描述</div><div class="v">公共区域灯不亮，夜间通行不便，疑似 LED 驱动故障</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 进度 -->
+        <div class="panel" style="flex:1;min-width:0">
+          <div class="ph"><h3>维修进度</h3></div>
+          <div class="pb">
+            <div class="steps">
+              <div class="st done"><div class="dot">✓</div><div class="lb">待维修</div></div>
+              <div class="st done"><div class="dot">✓</div><div class="lb">已接单</div></div>
+              <div class="st cur"><div class="dot">3</div><div class="lb">维修中</div></div>
+              <div class="st"><div class="dot">4</div><div class="lb">已完成</div></div>
+            </div>
+            <div class="field" style="margin-top:14px">
+              <span class="lab" style="font-size:13px;color:var(--ink2)">处理结果说明</span>
+              <textarea class="ta" placeholder="如：已更换 LED 驱动模块，通电测试正常…">已更换 LED 驱动模块，正通电老化测试。</textarea>
+            </div>
+            <div class="field" style="margin-top:12px">
+              <span class="lab" style="font-size:13px;color:var(--ink2)">现场照片</span>
+              <div class="up">
+                <div class="box">上传</div><div class="box">上传</div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:14px">
+              <span class="lab" style="font-size:13px;color:var(--ink2)">关联资产设施（可多选 · 填写维修内容与金额）</span>
+              <div class="pick">
+                <select class="xinp" id="assetSel">
+                  <option>楼层主照明（电气）</option>
+                  <option>客梯A（电梯）</option>
+                  <option>消防栓箱（消防）</option>
+                  <option>充电桩#2（电气）</option>
+                  <option>中央空调室内机（空调）</option>
+                  <option>电热水器（家电）</option>
+                  <option>马桶（洁具）</option>
+                  <option>生活水箱（给排水）</option>
+                </select>
+                <button class="btn ghost" id="assetAdd" style="height:40px;padding:0 16px">+ 添加</button>
+              </div>
+              <div id="assetList"></div>
+            </div>
+            <div class="acts">
+              <button class="btn" id="btnDone">标记完成</button>
+              <button class="btn ghost">转交他人</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p style="margin-top:14px"><span class="note">「标记完成」后工单状态置为已完成并通知报修人与调度；结果说明与照片同步至用户端工单详情。在「维修进度」中关联的资产设施与维修内容 / 金额，将同步登记到资产管理模块，形成设施维修档案</span></p>
+
+    </div>
+  </div>
+</div>
+
+<script src="../../00-整体需求/主页原型/assets/nav.js"></script>
+<script>
+  /* 关联资产设施：多选 + 维修内容 + 金额；标记完成时同步到资产管理接口 */
+  var assetSel = document.getElementById('assetSel');
+  var assetList = document.getElementById('assetList');
+  var chosen = [];
+  function renderAssets(){
+    assetList.innerHTML = '';
+    chosen.forEach(function(a, i){
+      var row = document.createElement('div');
+      row.className = 'aref';
+      row.innerHTML = '<div class="nm" title="'+a.name+'">'+a.name+'</div>'+
+        '<input class="xinp" placeholder="维修内容">'+
+        '<input class="xinp amt" type="number" placeholder="金额(元)" min="0">'+
+        '<button class="rm" title="移除">×</button>';
+      var ins = row.querySelectorAll('input');
+      ins[0].value = a.content; ins[1].value = a.amount;
+      ins[0].addEventListener('input', function(){ chosen[i].content = this.value; });
+      ins[1].addEventListener('input', function(){ chosen[i].amount = this.value; });
+      row.querySelector('.rm').addEventListener('click', function(){ chosen.splice(i,1); renderAssets(); });
+      assetList.appendChild(row);
+    });
+  }
+  document.getElementById('assetAdd').addEventListener('click', function(){
+    var nm = assetSel.value;
+    if(chosen.some(function(x){ return x.name === nm; })){ alert('该设施已添加'); return; }
+    chosen.push({ name: nm, content: '', amount: '' }); renderAssets();
+  });
+  document.getElementById('btnDone').addEventListener('click', function(){
+    var ta = document.querySelector('.ta');
+    var parts = chosen.map(function(a){ return a.name + '：' + (a.content || '未填写') + '（¥' + (a.amount || 0) + '）'; });
+    if(parts.length){ ta.value = (ta.value ? ta.value + '\n' : '') + '【关联设施维修】' + parts.join('；'); }
+    alert('演示：已标记完成，并将 ' + chosen.length + ' 项关联设施维修记录（' + (parts.join('；') || '无') + '）同步至资产管理接口');
+  });
+</script>
+</body>
+</html>

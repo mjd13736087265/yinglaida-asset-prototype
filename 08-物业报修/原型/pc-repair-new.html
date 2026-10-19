@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>后台填报 · 物业服务（报修） · 英莱达资产管理系统</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  /* 表单（页面级补充样式，仅用 CSS 变量取色） */
+  .form{display:flex;flex-direction:column;gap:18px;max-width:640px}
+  .field{display:flex;flex-direction:column;gap:7px}
+  .field .lab{font-size:13px;color:var(--ink2);font-weight:500}
+  .field .lab .req{color:var(--red);margin-left:2px}
+  .inp,.sel,.ta{width:100%;border:1px solid var(--line);border-radius:8px;padding:0 12px;font-size:14px;color:var(--ink);background:var(--panel);font-family:inherit}
+  .inp,.sel{height:38px}
+  .ta{padding:10px 12px;min-height:84px;resize:vertical;line-height:1.6}
+  .sel{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238a94a6' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+  .row2{display:flex;gap:14px}
+  .row2 .field{flex:1}
+  /* 类型切换 chips */
+  .typ{display:flex;gap:10px}
+  .typ .fchip{padding:9px 18px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink2);cursor:pointer;background:var(--panel);user-select:none;flex:1;text-align:center}
+  .typ .fchip.on{background:var(--brand-bg);border-color:var(--brand);color:var(--brand);font-weight:600}
+  .hide{display:none}
+  /* 上传占位 */
+  .up{display:flex;gap:10px;flex-wrap:wrap}
+  .up .box{width:84px;height:84px;border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink3);font-size:12px;cursor:pointer;background:var(--panel)}
+  .up .box svg{width:22px;height:22px}
+  .btn{height:40px;padding:0 22px;border:none;border-radius:9px;background:var(--brand);color:#fff;font-size:14px;cursor:pointer;font-weight:500}
+  .btn.ghost{background:var(--panel);color:var(--ink2);border:1px solid var(--line)}
+  .acts{display:flex;gap:12px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ========== 左侧导航（共享组件 nav.js 渲染） ========== -->
+  <aside class="sidebar" id="amsNav" data-active="repair-new" data-ver="V1.3 原型 · 本期范围：物业报修（2026-09-26）"></aside>
+
+  <!-- ========== 主区域 ========== -->
+  <div class="main">
+
+    <header class="topbar">
+      <div class="crumb"><span>物业服务（报修）/ </span>后台填报</div>
+      <div class="right">
+        <div class="scope">
+          片区范围：全部片区
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="avatar">陈</span>
+          <span style="color:var(--ink)">陈志远 · 运营主管</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <p style="margin-bottom:16px"><span class="note">后台代客填报：适用于租户电话/前台报修时由管理端录入；房内报修只读引用名下房屋，公共报修填写地点。提交后生成报修单并进入待派单</span></p>
+
+      <div class="panel">
+        <div class="ph"><h3>新建报修单</h3></div>
+        <div class="pb">
+          <div class="form">
+
+            <div class="row2">
+              <div class="field">
+                <span class="lab">报修人<span class="req">*</span></span>
+                <input class="xinp" value="张女士" placeholder="报修人姓名">
+              </div>
+              <div class="field">
+                <span class="lab">联系电话<span class="req">*</span></span>
+                <input class="xinp" value="138****6021" placeholder="手机号">
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="lab">报修类型<span class="req">*</span></span>
+              <div class="typ" id="typ">
+                <span class="xchip on" data-v="room">房内报修</span>
+                <span class="xchip" data-v="public">公共报修</span>
+              </div>
+            </div>
+
+            <div class="field" id="f-room">
+              <span class="lab">选择房屋<span class="req">*</span></span>
+              <select class="sel">
+                <option>滨江 1栋-301（张女士 · 在租）</option>
+                <option>滨江 2栋-401（张女士 · 即将到期）</option>
+                <option>滨江 3栋-508（王同学 · 在租）</option>
+              </select>
+              <span class="s" style="font-size:12px;color:var(--ink3)">只读引用 片区管理-房源 的名下登记房屋</span>
+            </div>
+
+            <div class="field hide" id="f-public">
+              <span class="lab">报修地点<span class="req">*</span></span>
+              <input class="xinp" placeholder="如：滨江 3栋 1F 电梯厅 / 1栋 地下车库">
+            </div>
+
+            <div class="row2">
+              <div class="field">
+                <span class="lab">报修类别</span>
+                <select class="sel">
+                  <option>空调 / 制冷</option>
+                  <option>水电 / 渗漏</option>
+                  <option>门窗 / 五金</option>
+                  <option>灯具 / 电器</option>
+                  <option>其他</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="lab">紧急程度</span>
+                <select class="sel">
+                  <option>普通</option>
+                  <option>紧急</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="lab">问题描述<span class="req">*</span></span>
+              <textarea class="ta" placeholder="请描述故障现象，如：空调不制冷，出风口无冷风…">卧室空调不制冷，运行灯亮但无冷风。</textarea>
+            </div>
+
+            <div class="field">
+              <span class="lab">现场照片</span>
+              <div class="up">
+                <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>上传</div>
+                <div class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>上传</div>
+              </div>
+            </div>
+
+            <div class="field">
+              <span class="lab">期望上门时间</span>
+              <div class="typ" id="visit">
+                <span class="xchip on" data-v="now">立即维修</span>
+                <span class="xchip" data-v="book">预约维修</span>
+              </div>
+              <input class="xinp hide" id="visitDate" type="date" placeholder="选择预约上门日期">
+            </div>
+
+            <div class="acts">
+              <button class="btn">提交报修</button>
+              <button class="btn ghost">存草稿</button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="../../00-整体需求/主页原型/assets/nav.js"></script>
+<script>
+  /* 房内 / 公共 切换 */
+  document.querySelectorAll('#typ .fchip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('#typ .fchip').forEach(function (x) { x.classList.remove('on') });
+      c.classList.add('on');
+      var v = c.getAttribute('data-v');
+      document.getElementById('f-room').classList.toggle('hide', v !== 'room');
+      document.getElementById('f-public').classList.toggle('hide', v !== 'public');
+    });
+  });
+
+  /* 期望上门：立即 / 预约时间 切换 */
+  document.querySelectorAll('#visit .fchip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('#visit .fchip').forEach(function (x) { x.classList.remove('on') });
+      c.classList.add('on');
+      var show = c.getAttribute('data-v') === 'book';
+      document.getElementById('visitDate').classList.toggle('hide', !show);
+      if (!show) document.getElementById('visitDate').value = '';
+    });
+  });
+</script>
+</body>
+</html>

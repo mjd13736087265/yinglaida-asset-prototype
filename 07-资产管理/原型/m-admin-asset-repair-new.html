@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移动管理端 · 登记维修记录 · 英莱达资管</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  .m-head .loc svg{width:16px;height:16px;flex-shrink:0}
+  .m-head .m-bell svg{width:17px;height:17px}
+  .demo-mark{top:118px}
+  .field{display:flex;flex-direction:column;gap:7px;margin:14px 14px 0}
+  .field .lab{font-size:13px;color:var(--ink2);font-weight:500}
+  .field .inp,.field textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px;font-family:inherit;color:var(--ink);background:var(--panel)}
+  .field textarea{min-height:72px;resize:vertical}
+  .typ{display:flex;gap:8px}
+  .fchip{flex:1;text-align:center;padding:9px 0;border:1px solid var(--line);border-radius:9px;font-size:13.5px;color:var(--ink2);background:var(--panel);cursor:pointer}
+  .fchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .up{display:flex;gap:10px;flex-wrap:wrap}
+  .up .box{width:84px;height:84px;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:12px;cursor:pointer;background:var(--panel)}
+  .acts{display:flex;gap:10px;margin:16px 14px 4px}
+  .btn{flex:1;height:44px;border:none;border-radius:11px;background:var(--brand);color:#fff;font-size:14px;font-weight:500;cursor:pointer}
+  .btn.ghost{background:var(--panel);color:var(--ink2);border:1px solid var(--line)}
+  body.embed{display:block;padding:0;min-height:auto;background:transparent}
+  body.embed .cap{display:none}
+  body.embed .device{gap:0}
+  body.embed .phone{width:100%;height:100vh;border:0;border-radius:0;box-shadow:none}
+  body.embed .notch{display:none}
+  body.embed .demo-mark{display:none}
+</style>
+</head>
+<body class="stage">
+<script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');</script>
+<div class="device">
+  <div class="cap">管理端 · 登记维修记录</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="demo-mark">演示数据</div>
+    <div class="screen">
+
+      <div class="m-head">
+        <div class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.5-5.5-6.5-10a6.5 6.5 0 1 1 13 0c0 4.5-6.5 10-6.5 10z"/><circle cx="12" cy="11.5" r="2.4"/></svg>
+          <span>滨江片区 ▾</span>
+          <div class="m-bell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 9.5a6.5 6.5 0 1 0-13 0c0 5.5-2 6.5-2 6.5h17s-2-1-2-6.5z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
+            <span class="bdg">9</span>
+          </div>
+          <details class="esw">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h11l-3.5-3.5"/><path d="M17 16H6l3.5 3.5"/></svg></summary>
+            <div class="esw-menu">
+              <a href="m-admin-asset-home.html">资产首页</a>
+              <a href="../../00-整体需求/主页原型/m-admin-home.html">移动工作台</a>
+            </div>
+          </details>
+        </div>
+        <div class="big-lb">登记维修记录</div>
+        <div class="sub-line"><span>现场登记 / 报修联动</span><span>09-26</span></div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <div class="row"><span class="k">关联设施</span><span class="v" id="relAsset">楼层主照明（电气）</span></div>
+        <div class="row"><span class="k">关联工单</span><span class="v" id="relOrder">—（非报修产生）</span></div>
+      </div>
+
+      <div class="field">
+        <span class="lab">故障描述</span>
+        <textarea placeholder="如：电梯厅主照明灯不亮，夜间通行存在安全隐患">电梯厅主照明灯不亮，夜间通行存在安全隐患</textarea>
+      </div>
+      <div class="field">
+        <span class="lab">维修内容</span>
+        <textarea placeholder="如：更换 LED 驱动模块，通电测试正常">更换 LED 驱动模块，通电老化测试正常</textarea>
+      </div>
+      <div class="field">
+        <span class="lab">维修人</span>
+        <input class="xinp" type="text" value="王建国">
+      </div>
+      <div class="field">
+        <span class="lab">配件 / 费用（元）</span>
+        <input class="xinp" type="text" value="¥0（保修内）">
+      </div>
+      <div class="field">
+        <span class="lab">处理结果</span>
+        <div class="typ" id="result">
+          <span class="xchip on" data-v="fixed">已修复</span>
+          <span class="xchip" data-v="follow">待跟进</span>
+        </div>
+      </div>
+      <div class="field">
+        <span class="lab">现场照片</span>
+        <div class="up"><div class="box">更换后</div><div class="box">配件</div><div class="box">铭牌</div></div>
+      </div>
+      <div class="field">
+        <span class="lab">备注</span>
+        <textarea placeholder="可选：保修情况、下次巡检提醒等"></textarea>
+      </div>
+
+      <div class="acts">
+        <button class="btn">保存登记</button>
+        <a class="btn ghost" href="m-admin-asset-detail.html" style="text-decoration:none;text-align:center;line-height:44px">取消</a>
+      </div>
+      <div style="height:14px"></div>
+
+    </div>
+    <div class="m-tab" id="amsTab" data-variant="admin" data-active="home"></div>
+  </div>
+</div>
+<script src="../../00-整体需求/主页原型/assets/m-tab.js"></script>
+<script>
+  var q = new URLSearchParams(location.search);
+  var asset = q.get('asset'), order = q.get('order');
+  if (asset) document.getElementById('relAsset').textContent = asset + '（电气）';
+  if (order) document.getElementById('relOrder').textContent = order;
+  document.querySelectorAll('#result .fchip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('#result .fchip').forEach(function (x) { x.classList.remove('on') });
+      c.classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>

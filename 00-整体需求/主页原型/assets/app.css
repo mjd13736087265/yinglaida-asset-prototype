@@ -234,6 +234,14 @@ table.tb{width:100%;border-collapse:collapse;font-size:13.5px}
 .m-room .p{color:var(--red);font-weight:700;font-size:15px;margin-top:4px}
 .m-room .p small{font-size:11px;color:var(--ink3);font-weight:400}
 
+/* 报修 / 资产等模块通用的列表行（移动端） · 2026-09-26 提为共享组件 */
+.todo{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line2);color:inherit;text-decoration:none}
+.todo:last-child{border-bottom:none}
+.todo .grow{flex:1;min-width:0}
+.todo .t{font-size:14px;font-weight:500}
+.todo .s{font-size:12px;color:var(--ink3);margin-top:1px}
+.todo .go{font-size:12.5px;color:var(--brand);flex-shrink:0}
+
 /* 底部 Tab */
 .m-tab{height:58px;background:#fff;border-top:1px solid var(--line);display:flex;flex-shrink:0}
 .m-tab .ti{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;color:var(--ink3);cursor:pointer}
@@ -339,7 +347,7 @@ textarea.ta:focus{border-color:var(--brand)}
 .floors{display:flex;gap:8px;padding:12px 18px;border-bottom:1px solid var(--line2);flex-wrap:wrap;align-items:center}
 .fchip{padding:5px 14px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--ink2);cursor:pointer;background:var(--panel);user-select:none}
 .fchip:hover{border-color:var(--brand);color:var(--brand)}
-.fchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.xchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .rgrid{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;padding:18px}
 .room{border:1px solid;border-radius:10px;padding:10px 6px 8px;text-align:center;cursor:pointer;transition:.12s}
 .room .no{font-size:15px;font-weight:700}
@@ -591,4 +599,54 @@ textarea.ta:focus{border-color:var(--brand)}
 
 /* ---------- 带单位输入框（input + 单位后缀） ---------- */
 .inp-wrap{display:flex;align-items:center;gap:6px}
+
+/* ========== 资产管理模块 · 共享组件（移动端 / PC 通用） ========== */
+/* 信息卡（移动端资产详情、维修记录等） */
+.card{margin:12px 14px 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:14px}
+.card .row{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;padding:7px 0;border-bottom:1px solid var(--line2)}
+.card .row:last-child{border-bottom:none}
+.card .row .k{color:var(--ink3)}
+.card .row .v{color:var(--ink);font-weight:500;text-align:right}
+/* 工单/资产信息网格（PC） */
+.wi{display:flex;flex-direction:column;gap:8px}
+.wi .row{display:flex;gap:24px;flex-wrap:wrap}
+.wi .k{font-size:12.5px;color:var(--ink3)}
+.wi .v{font-size:14px;color:var(--ink);font-weight:500}
+/* 折叠位置列表（公共区域 / 房间 → 资产） */
+.area{margin:0 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);overflow:hidden}
+.area+ .area{margin-top:10px}
+.area>summary{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;font-weight:600;font-size:14px;cursor:pointer;list-style:none}
+.area>summary::-webkit-details-marker{display:none}
+.area>summary .num{color:var(--ink3);font-weight:500;font-size:13px}
+.aitem{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-top:1px solid var(--line2);text-decoration:none;color:inherit}
+.aitem .nm{font-size:14px;font-weight:500;margin-right:6px}
+.xroom{background:var(--line2)}
+.xroom>summary{display:flex;justify-content:space-between;align-items:center;padding:11px 14px 11px 26px;font-size:13.5px;cursor:pointer;list-style:none}
+.xroom>summary::-webkit-details-marker{display:none}
+.xroom>summary .num{color:var(--ink3);font-weight:500;font-size:12.5px}
+.xroom .aitem{padding-left:34px}
+/* 单选 chips（处理结果等） */
+.typ{display:flex;gap:8px}
+.xchip{flex:1;text-align:center;padding:9px 0;border:1px solid var(--line);border-radius:9px;font-size:13.5px;color:var(--ink2);background:var(--panel);cursor:pointer}
+.xchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+/* 表格（资产台账 / 维修记录） */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line2);text-align:left;white-space:nowrap}
+.tbl th{background:var(--line2);color:var(--ink2);font-weight:600}
+.tbl tbody tr:hover{background:var(--panel)}
+.tbl td.num{font-variant-numeric:tabular-nums;color:var(--ink2)}
+.tbl a{color:var(--brand);text-decoration:none}
+/* 输入框（PC 登记 / 筛选） */
+.xinp{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;font-family:inherit;color:var(--ink);background:var(--panel)}
+/* 宫格图标颜色变体（r 红 / o 橙 / c 蓝 / b 蓝浅 / g 绿 / p 紫） */
+.ai.r{background:#fdecec;color:#e5484d}
+.ai.o{background:#fff1e6;color:#f97316}
+.ai.c{background:#e6f0ff;color:#2f6bff}
+.ai.b{background:#e8f1ff;color:#3b82f6}
+.ai.g{background:#e7f6ec;color:#18a957}
+.ai.p{background:#f0e9ff;color:#7c3aed}
 .inp-wrap .u{font-size:13px;color:var(--ink3);white-space:nowrap}
+
+/* 区块操作条：左侧标题/说明 + 右侧操作按钮组（资产台账 / 资产详情等 PC 页共用） */
+.ops{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.ops-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登记维修记录 · 资产管理 · 英莱达资产管理系统</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar" id="amsNav" data-active="asset-repair" data-ver="V1.4 原型 · 本期范围：资产管理（2026-09-26）"></aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb"><span>资产管理 / </span>登记维修记录</div>
+      <div class="right">
+        <div class="scope">
+          片区范围：滨江片区
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="avatar">陈</span>
+          <span style="color:var(--ink)">陈志远 · 资产主管</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <p style="margin-bottom:16px"><span class="note">登记设施维修记录：可关联资产设施与报修工单；保存后记入该设施维修档案，并可在设施详情 / 维修记录总览查看</span></p>
+
+      <div class="panel">
+        <div class="ph"><h3>登记维修记录</h3></div>
+        <div class="pb">
+          <div class="wi">
+            <div class="row">
+              <div><div class="k">关联设施</div><div class="v">楼层主照明（电气）</div></div>
+              <div><div class="k">关联工单</div><div class="v num">BX-XQ05-2026-0041</div></div>
+            </div>
+            <div class="row"><div style="flex:1"><div class="k">故障描述</div><div class="v"><textarea class="ta" style="width:100%;min-height:64px">电梯厅主照明灯不亮，夜间通行存在安全隐患</textarea></div></div></div>
+            <div class="row"><div style="flex:1"><div class="k">维修内容</div><div class="v"><textarea class="ta" style="width:100%;min-height:64px">更换 LED 驱动模块，通电老化测试正常</textarea></div></div></div>
+            <div class="row">
+              <div><div class="k">维修人</div><div class="v"><input class="xinp" value="王建国" style="width:120px"></div></div>
+              <div><div class="k">配件 / 费用</div><div class="v"><input class="xinp" value="¥0（保修内）" style="width:150px"></div></div>
+              <div><div class="k">处理结果</div><div class="v"><select class="xinp" style="width:140px"><option>已修复</option><option>待跟进</option></select></div></div>
+            </div>
+            <div class="row"><div style="flex:1"><div class="k" style="margin-bottom:6px">现场照片</div><div style="display:flex;gap:10px"><div style="width:84px;height:84px;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:12px">更换后</div><div style="width:84px;height:84px;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:12px">配件</div><div style="width:84px;height:84px;border:1px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:12px">铭牌</div></div></div></div>
+          </div>
+          <div class="acts" style="margin-top:14px">
+            <button class="btn">保存登记</button>
+            <a class="btn ghost" href="pc-asset-detail.html" style="text-decoration:none;text-align:center;line-height:40px">取消</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="../../00-整体需求/主页原型/assets/nav.js"></script>
+</body>
+</html>

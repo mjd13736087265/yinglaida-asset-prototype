@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移动管理端 · 资产设施详情 · 英莱达资管</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  .m-head .loc svg{width:16px;height:16px;flex-shrink:0}
+  .m-head .m-bell svg{width:17px;height:17px}
+  .demo-mark{top:118px}
+  .acts{display:flex;gap:10px;margin:14px 14px 0}
+  .btn{flex:1;min-width:96px;height:42px;border:none;border-radius:10px;background:var(--brand);color:#fff;font-size:14px;font-weight:500;cursor:pointer}
+  .btn.ghost{background:var(--panel);color:var(--ink2);border:1px solid var(--line)}
+  body.embed{display:block;padding:0;min-height:auto;background:transparent}
+  body.embed .cap{display:none}
+  body.embed .device{gap:0}
+  body.embed .phone{width:100%;height:100vh;border:0;border-radius:0;box-shadow:none}
+  body.embed .notch{display:none}
+  body.embed .demo-mark{display:none}
+</style>
+</head>
+<body class="stage">
+<script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');</script>
+<div class="device">
+  <div class="cap">管理端 · 资产设施详情</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="demo-mark">演示数据</div>
+    <div class="screen">
+
+      <div class="m-head">
+        <div class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.5-5.5-6.5-10a6.5 6.5 0 1 1 13 0c0 4.5-6.5 10-6.5 10z"/><circle cx="12" cy="11.5" r="2.4"/></svg>
+          <span>滨江片区 ▾</span>
+          <div class="m-bell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 9.5a6.5 6.5 0 1 0-13 0c0 5.5-2 6.5-2 6.5h17s-2-1-2-6.5z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
+            <span class="bdg">9</span>
+          </div>
+          <details class="esw">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h11l-3.5-3.5"/><path d="M17 16H6l3.5 3.5"/></svg></summary>
+            <div class="esw-menu">
+              <a href="m-admin-asset-home.html">资产首页</a>
+              <a href="../../00-整体需求/主页原型/m-admin-home.html">移动工作台</a>
+            </div>
+          </details>
+        </div>
+        <div class="big-lb">楼层主照明</div>
+        <div class="sub-line"><span>电气 · 滨江3栋1F电梯厅</span><span><span class="tag warn">待维修</span></span></div>
+      </div>
+
+      <div class="card">
+        <div class="row"><span class="k">资产编号</span><span class="v num">AS-0301-L01</span></div>
+        <div class="row"><span class="k">资产类别</span><span class="v">电气</span></div>
+        <div class="row"><span class="k">品牌型号</span><span class="v">雷士 LED 平板灯 36W</span></div>
+        <div class="row"><span class="k">安装位置</span><span class="v">滨江3栋 1F 电梯厅</span></div>
+        <div class="row"><span class="k">所属片区</span><span class="v">滨江片区</span></div>
+        <div class="row"><span class="k">责任人</span><span class="v">王建国（公共维修组）</span></div>
+        <div class="row"><span class="k">采购日期</span><span class="v num">2023-05-12</span></div>
+        <div class="row"><span class="k">保修至</span><span class="v num">2026-05-11（已过保）</span></div>
+        <div class="row"><span class="k">当前状态</span><span class="v"><span class="tag warn">待维修</span></span></div>
+      </div>
+
+      <div class="acts">
+        <a class="btn" href="m-admin-asset-repair-new.html?asset=楼层主照明" style="text-decoration:none;text-align:center;line-height:42px">登记维修</a>
+        <a class="btn ghost" href="m-admin-asset-home.html" style="text-decoration:none;text-align:center;line-height:42px">返回</a>
+      </div>
+
+      <div class="m-sec" style="margin-top:18px">
+        <div class="st">维修记录<span class="more">2 次</span></div>
+
+        <div class="card">
+          <div class="row"><span class="k">维修日期</span><span class="v num">2026-08-12</span></div>
+          <div class="row"><span class="k">故障描述</span><span class="v">驱动闪烁、频闪</span></div>
+          <div class="row"><span class="k">维修内容</span><span class="v">更换 LED 驱动模块</span></div>
+          <div class="row"><span class="k">维修人</span><span class="v">王建国</span></div>
+          <div class="row"><span class="k">费用</span><span class="v">¥0（保修内）</span></div>
+          <div class="row"><span class="k">结果</span><span class="v"><span class="tag green">已修复</span></span></div>
+        </div>
+
+        <div class="card">
+          <div class="row"><span class="k">维修日期</span><span class="v num">2026-06-03</span></div>
+          <div class="row"><span class="k">故障描述</span><span class="v">夜晚偶有熄灭</span></div>
+          <div class="row"><span class="k">维修内容</span><span class="v">紧固接线端子</span></div>
+          <div class="row"><span class="k">维修人</span><span class="v">李伟</span></div>
+          <div class="row"><span class="k">费用</span><span class="v">¥0</span></div>
+          <div class="row"><span class="k">结果</span><span class="v"><span class="tag green">已修复</span></span></div>
+        </div>
+
+        <div class="card">
+          <div class="row"><span class="k">维修日期</span><span class="v num">2025-11-20</span></div>
+          <div class="row"><span class="k">故障描述</span><span class="v">整体不亮</span></div>
+          <div class="row"><span class="k">维修内容</span><span class="v">更换整灯</span></div>
+          <div class="row"><span class="k">维修人</span><span class="v">王建国</span></div>
+          <div class="row"><span class="k">费用</span><span class="v">¥180</span></div>
+          <div class="row"><span class="k">结果</span><span class="v"><span class="tag green">已修复</span></span></div>
+        </div>
+      </div>
+
+    </div>
+    <div class="m-tab" id="amsTab" data-variant="admin" data-active="home"></div>
+  </div>
+</div>
+<script src="../../00-整体需求/主页原型/assets/m-tab.js"></script>
+</body>
+</html>

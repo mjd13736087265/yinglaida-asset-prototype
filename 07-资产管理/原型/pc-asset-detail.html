@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>资产详情 · 资产管理 · 英莱达资产管理系统</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  .inp{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13.5px;font-family:inherit;color:var(--ink);background:var(--panel)}
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+  .tbl td{padding:9px 10px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:top}
+  .tbl td.num{font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
+  .tbl a{color:var(--brand);text-decoration:none}
+  .sub-h{grid-column:1/-1;font-size:13px;font-weight:600;color:var(--ink2);margin:16px 0 4px;padding-left:9px;border-left:3px solid var(--brand)}
+  .sub-h:first-child{margin-top:0}
+  .kpis{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .kpi{flex:1;min-width:140px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel)}
+  .kpi .l{font-size:12.5px;color:var(--ink3)}
+  .kpi .n{font-size:22px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi .n small{font-size:13px;font-weight:600;color:var(--ink3)}
+  .att{display:flex;align-items:center;gap:12px;padding:11px;border:1px solid var(--line);border-radius:10px;margin-bottom:10px}
+  .att .ic{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:0 0 auto}
+  .att .meta{font-size:12.5px;color:var(--ink3)}
+  .tabs{margin-bottom:16px}
+  .tab-pane{display:none}
+  .tab-pane.on{display:block}
+  .f{display:flex;flex-direction:column;gap:6px}
+  .lab{font-size:12.5px;color:var(--ink3)}
+  /* 登记维修弹窗 */
+  dialog{width:min(620px,94vw);border:none;border-radius:14px;padding:0;box-shadow:0 24px 70px rgba(0,0,0,.28);color:var(--ink)}
+  dialog::backdrop{background:rgba(15,23,42,.45)}
+  .dlg-h{padding:15px 18px;border-bottom:1px solid var(--line);font-weight:600;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+  .dlg-h .x{cursor:pointer;color:var(--ink3);font-size:22px;line-height:1}
+  .dlg-b{padding:18px;max-height:62vh;overflow:auto}
+  .dlg-f{padding:13px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <aside class="sidebar" id="amsNav" data-active="asset-list" data-ver="V1.4 原型 · 本期范围：资产管理（2026-09-26）"></aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="crumb"><span>资产管理 / </span>资产详情 · AS-0301-L01</div>
+      <div class="right">
+        <div class="scope">
+          片区范围：滨江片区
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="avatar">陈</span>
+          <span style="color:var(--ink)">陈志远 · 资产主管</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="ops">
+        <div>
+          <div style="font-size:18px;font-weight:700">楼层主照明</div>
+          <div style="font-size:13px;color:var(--ink3);margin-top:3px">资产编号 AS-0301-L01 · <span class="tag warn">待维修</span></div>
+        </div>
+        <div class="ops-r">
+          <button class="btn ghost" id="btnEdit">编辑</button>
+          <button class="btn ghost" id="btnLink">关联维修工单</button>
+          <button class="btn">导出档案</button>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="l">资产原值</div><div class="n">¥2,880</div></div>
+        <div class="kpi"><div class="l">累计折旧</div><div class="n">¥1,728</div></div>
+        <div class="kpi"><div class="l">资产净值</div><div class="n">¥1,152</div></div>
+        <div class="kpi"><div class="l">已使用年限</div><div class="n">3.3 <small>年 / 5 年</small></div></div>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <div class="tb on" data-tab="info">资产信息</div>
+        <div class="tb" data-tab="fin">采购财务</div>
+
+        <div class="tb" data-tab="loc">位置分布</div>
+        <div class="tb" data-tab="repair">维修记录<span class="n" id="repTabN">3</span></div>
+        <div class="tb" data-tab="file">附件材料<span class="n">6</span></div>
+      </div>
+
+      <div class="tab-pane on" id="pane-info">
+        <div class="panel">
+          <div class="ph"><h3>资产信息</h3></div>
+          <div class="pb">
+            <div class="wi">
+              <div class="row"><div><div class="k">资产编号</div><div class="v num">AS-0301-L01</div></div><div><div class="k">资产名称</div><div class="v">楼层主照明</div></div></div>
+              <div class="row"><div><div class="k">资产类别</div><div class="v">电气 · 照明设备</div></div><div><div class="k">资产等级</div><div class="v">一般设备</div></div></div>
+              <div class="row"><div><div class="k">品牌型号</div><div class="v">雷士 LED 平板灯 36W</div></div><div><div class="k">规格参数</div><div class="v">600×600mm / 36W / 4000K</div></div></div>
+              <div class="row"><div><div class="k">计量单位</div><div class="v">套</div></div><div><div class="k">数量</div><div class="v num">24</div></div></div>
+              <div class="row"><div><div class="k">条形码 / 二维码</div><div class="v num">AS-0301-L01</div></div><div><div class="k">财务资产编号</div><div class="v num">FA-2023-0331</div></div></div>
+
+              <div class="sub-h">归属与维保</div>
+              <div class="row"><div><div class="k">所属片区</div><div class="v">滨江片区</div></div><div><div class="k">使用部门</div><div class="v">公共维修组</div></div></div>
+              <div class="row"><div><div class="k">使用人 / 责任人</div><div class="v">王建国（公共维修组）</div></div><div><div class="k">运行状态</div><div class="v"><span class="tag warn">待维修</span></div></div></div>
+              <div class="row"><div><div class="k">巡检周期</div><div class="v">月度巡检</div></div><div><div class="k">上次巡检</div><div class="v num">2026-08-15</div></div></div>
+              <div class="row"><div><div class="k">下次巡检</div><div class="v num">2026-09-15（逾期）</div></div><div><div class="k">上次保养</div><div class="v num">2026-08-12</div></div></div>
+              <div class="row"><div><div class="k">下次保养</div><div class="v num">2027-02-12</div></div><div><div class="k">备注</div><div class="v">1F 电梯厅共 24 套，本次 3 套不亮</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-fin">
+        <div class="panel">
+          <div class="ph"><h3>采购与财务</h3></div>
+          <div class="pb">
+            <div class="wi">
+              <div class="row"><div><div class="k">供应商</div><div class="v">雷士官方旗舰店</div></div><div><div class="k">采购合同号</div><div class="v num">PO-2023-0512</div></div></div>
+              <div class="row"><div><div class="k">采购单号</div><div class="v num">PR-2023-0488</div></div><div><div class="k">发票号</div><div class="v num">FP20230512003</div></div></div>
+              <div class="row"><div><div class="k">采购日期</div><div class="v num">2023-05-12</div></div><div><div class="k">入账日期</div><div class="v num">2023-05-20</div></div></div>
+              <div class="row"><div><div class="k">采购单价 (元)</div><div class="v num">120</div></div><div><div class="k">采购金额 (元)</div><div class="v num">2,880</div></div></div>
+              <div class="row"><div><div class="k">币种</div><div class="v">人民币 (CNY)</div></div><div><div class="k">资金来源</div><div class="v">自购</div></div></div>
+              <div class="row"><div><div class="k">资产原值 (元)</div><div class="v num">2,880</div></div><div><div class="k">残值率</div><div class="v num">5%</div></div></div>
+              <div class="row"><div><div class="k">折旧方法</div><div class="v">直线法</div></div><div><div class="k">折旧年限 (年)</div><div class="v num">5</div></div></div>
+              <div class="row"><div><div class="k">已计提折旧 (元)</div><div class="v num">1,728</div></div><div><div class="k">资产净值 (元)</div><div class="v num">1,152</div></div></div>
+              <div class="row"><div><div class="k">保修至</div><div class="v num">2026-05-11（已过保）</div></div><div><div class="k">启用日期</div><div class="v num">2023-05-25</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-loc">
+        <div class="panel">
+          <div class="ph"><h3>位置分布</h3></div>
+          <div class="pb">
+            <div class="wi">
+              <div class="row"><div><div class="k">位置类型</div><div class="v">公共区域</div></div><div><div class="k">所属楼栋</div><div class="v">滨江3栋</div></div></div>
+              <div class="row"><div><div class="k">楼层</div><div class="v">1F</div></div><div><div class="k">具体位置</div><div class="v">电梯厅</div></div></div>
+              <div class="row"><div><div class="k">关联房间</div><div class="v">无（公共区域）</div></div><div><div class="k">安装方式</div><div class="v">吊顶嵌入式</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-repair">
+        <div class="panel">
+          <div class="ph"><h3>维修记录</h3><span class="tag" id="repBadge">3 次</span></div>
+          <div class="pb">
+
+            <button class="btn" id="btnRepairNew" style="margin-bottom:14px">+ 登记维修</button>
+
+            <table class="tbl">
+              <tbody id="repBody">
+                <tr data-date="2026-08-12" data-who="王建国" data-res="已修复"><td class="num">2026-08-12</td><td><div style="font-weight:600">王建国</div><div style="color:var(--ink3);font-size:12.5px">更换 LED 驱动模块 · ¥0（保修）</div></td><td><span class="tag green">已修复</span></td></tr>
+                <tr data-date="2026-06-03" data-who="李伟" data-res="已修复"><td class="num">2026-06-03</td><td><div style="font-weight:600">李伟</div><div style="color:var(--ink3);font-size:12.5px">紧固接线端子 · ¥0</div></td><td><span class="tag green">已修复</span></td></tr>
+                <tr data-date="2025-11-20" data-who="王建国" data-res="已修复"><td class="num">2025-11-20</td><td><div style="font-weight:600">王建国</div><div style="color:var(--ink3);font-size:12.5px">整体更换 · ¥180</div></td><td><span class="tag green">已修复</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="pane-file">
+        <div class="panel">
+          <div class="ph"><h3>附件材料</h3><span class="tag">6 项</span>
+            <button class="btn ghost" id="btnUp" style="margin-left:auto;height:30px;padding:0 12px;line-height:30px;font-size:13px">+ 上传附件</button>
+          </div>
+          <div class="pb">
+            <div class="att"><div class="ic" style="background:#e6f0ff;color:#2b7cff">PDF</div><div style="flex:1"><div style="font-weight:600">采购合同.pdf</div><div class="meta">1.2 MB · 陈志远 · 2023-05-20</div></div><a class="btn ghost" href="#" style="text-decoration:none;height:30px;line-height:30px;padding:0 12px">下载</a></div>
+            <div class="att"><div class="ic" style="background:#e6f0ff;color:#2b7cff">PDF</div><div style="flex:1"><div style="font-weight:600">增值税发票.pdf</div><div class="meta">320 KB · 陈志远 · 2023-05-20</div></div><a class="btn ghost" href="#" style="text-decoration:none;height:30px;line-height:30px;padding:0 12px">下载</a></div>
+            <div class="att"><div class="ic" style="background:#fff0e0;color:#ff8a00">JPG</div><div style="flex:1"><div style="font-weight:600">产品合格证.jpg</div><div class="meta">480 KB · 王建国 · 2023-06-01</div></div><a class="btn ghost" href="#" style="text-decoration:none;height:30px;line-height:30px;padding:0 12px">下载</a></div>
+            <div class="att"><div class="ic" style="background:#e6f0ff;color:#2b7cff">PDF</div><div style="flex:1"><div style="font-weight:600">安装验收单.pdf</div><div class="meta">210 KB · 李伟 · 2023-06-05</div></div><a class="btn ghost" href="#" style="text-decoration:none;height:30px;line-height:30px;padding:0 12px">下载</a></div>
+            <div class="att"><div class="ic" style="background:#fff0e0;color:#ff8a00">JPG</div><div style="flex:1"><div style="font-weight:600">现场照片-1.jpg</div><div class="meta">1.1 MB · 王建国 · 2026-08-12</div></div><a class="btn ghost" href="#" style="text-decoration:none;height:30px;line-height:30px;padding:0 12px">下载</a></div>
+            <div class="att"><div class="ic" style="background:#e6f0ff;color:#2b7cff">PDF</div><div style="flex:1"><div style="font-weight:600">产品说明书.pdf</div><div class="meta">2.4 MB · 王建国 · 2023-06-01</div></div><a class="btn ghost" href="#" style="text-decoration:none;height:30px;line-height:30px;padding:0 12px">下载</a></div>
+            <input type="file" id="upFile" style="display:none" multiple>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 登记维修弹窗 -->
+<dialog id="dlgRepair">
+  <div class="dlg-h">登记维修<div class="x" data-close="dlgRepair">×</div></div>
+  <div class="dlg-b">
+    <div class="wi">
+      <div class="sub-h">维修信息</div>
+      <div class="row"><div style="flex:1"><div class="k">维修区域 / 位置</div><div class="v"><input class="xinp" id="rArea2" placeholder="如 滨江3栋 1F 电梯厅"></div></div></div>
+      <div class="row"><div style="flex:1"><div class="k">故障描述</div><div class="v"><input class="xinp" id="rDesc" placeholder="如 灯不亮"></div></div></div>
+      <div class="row"><div style="flex:1"><div class="k">维修内容</div><div class="v"><input class="xinp" id="rContent" placeholder="如 更换 LED 驱动模块"></div></div></div>
+      <div class="row">
+        <div><div class="k">维修人</div><div class="v"><input class="xinp" id="rWho2" style="width:120px" value="王建国"></div></div>
+        <div><div class="k">维修金额(元)</div><div class="v"><input class="xinp" id="rAmt" type="number" style="width:120px" value="0"></div></div>
+      </div>
+      <div class="row">
+        <div><div class="k">维修日期</div><div class="v"><input class="xinp" id="rDate" type="date" style="width:150px" value="2026-09-26"></div></div>
+        <div><div class="k">结果</div><div class="v"><select class="xinp" id="rRes2"><option>已修复</option><option>未完成</option><option>维修中</option></select></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="dlg-f">
+    <button class="btn ghost" data-close="dlgRepair">取消</button>
+    <button class="btn" id="rSave">保存登记</button>
+  </div>
+</dialog>
+
+<script>
+  var tabs = document.querySelectorAll('#tabs .tb');
+  tabs.forEach(function(tb){
+    tb.addEventListener('click', function(){
+      tabs.forEach(function(x){ x.classList.remove('on'); });
+      document.querySelectorAll('.tab-pane').forEach(function(p){ p.classList.remove('on'); });
+      tb.classList.add('on');
+      document.getElementById('pane-' + tb.dataset.tab).classList.add('on');
+    });
+  });
+  document.getElementById('btnUp').addEventListener('click', function(){ document.getElementById('upFile').click(); });
+  document.getElementById('upFile').addEventListener('change', function(e){
+    var f = e.target.files; if(!f.length) return;
+    alert('演示：已选择 ' + f.length + ' 个文件，上传后将归入本资产附件材料（实际对接后端存储）');
+    e.target.value = '';
+  });
+  document.getElementById('btnEdit').addEventListener('click', function(){ alert('演示：进入资产编辑表单'); });
+  document.getElementById('btnLink').addEventListener('click', function(){ alert('演示：关联 / 新建物业报修工单，并登记到本资产维修记录'); });
+
+  /* 维修记录：登记维修（新增弹窗形式） */
+  function showDlg(id){ document.getElementById(id).showModal(); }
+  function hideDlg(id){ document.getElementById(id).close(); }
+  document.querySelectorAll('[data-close]').forEach(function(b){ b.addEventListener('click', function(){ hideDlg(b.getAttribute('data-close')); }); });
+  document.getElementById('btnRepairNew').addEventListener('click', function(){
+    document.getElementById('rArea2').value='滨江3栋 1F 电梯厅';
+    document.getElementById('rDesc').value='';
+    document.getElementById('rContent').value='';
+    document.getElementById('rWho2').value='王建国';
+    document.getElementById('rAmt').value='0';
+    document.getElementById('rDate').value='2026-09-26';
+    document.getElementById('rRes2').value='已修复';
+    showDlg('dlgRepair');
+  });
+  document.getElementById('rSave').addEventListener('click', function(){
+    var who=document.getElementById('rWho2').value||'未填写';
+    var desc=document.getElementById('rDesc').value.trim();
+    var content=document.getElementById('rContent').value.trim()||'(未填写)';
+    var amt=document.getElementById('rAmt').value||'0';
+    var date=document.getElementById('rDate').value;
+    var res=document.getElementById('rRes2').value;
+    var resTag = res==='已修复' ? '<span class="tag green">已修复</span>' : (res==='未完成' ? '<span class="tag warn">未完成</span>' : '<span class="tag blue">维修中</span>');
+    var line = (desc?desc+'：':'') + content + ' · ¥' + amt;
+    var tr=document.createElement('tr');
+    tr.setAttribute('data-date',date); tr.setAttribute('data-who',who); tr.setAttribute('data-res',res);
+    tr.innerHTML='<td class="num">'+date+'</td><td><div style="font-weight:600">'+who+'</div><div style="color:var(--ink3);font-size:12.5px">'+line+'</div></td><td>'+resTag+'</td>';
+    var body=document.getElementById('repBody');
+    body.insertBefore(tr, body.firstChild);
+    var n=body.querySelectorAll('tr').length;
+    var b=document.getElementById('repBadge'); if(b) b.textContent=n+' 次';
+    var t=document.getElementById('repTabN'); if(t) t.textContent=n;
+    hideDlg('dlgRepair');
+  });
+</script>
+<script src="../../00-整体需求/主页原型/assets/nav.js"></script>
+</body>
+</html>

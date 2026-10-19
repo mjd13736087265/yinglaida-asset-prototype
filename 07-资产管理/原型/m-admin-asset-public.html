@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移动管理端 · 公共区域资产 · 英莱达资管</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  .m-head .loc svg{width:16px;height:16px;flex-shrink:0}
+  .m-head .m-bell svg{width:17px;height:17px}
+  .demo-mark{top:118px}
+  .area{margin:0 14px;border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);overflow:hidden}
+  .area+ .area{margin-top:10px}
+  .area>summary{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;font-weight:600;font-size:14px;cursor:pointer;list-style:none}
+  .area>summary::-webkit-details-marker{display:none}
+  .area>summary .num{color:var(--ink3);font-weight:500;font-size:13px}
+  .aitem{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-top:1px solid var(--line2);text-decoration:none;color:inherit}
+  .aitem .nm{font-size:14px;font-weight:500;margin-right:6px}
+  body.embed{display:block;padding:0;min-height:auto;background:transparent}
+  body.embed .cap{display:none}
+  body.embed .device{gap:0}
+  body.embed .phone{width:100%;height:100vh;border:0;border-radius:0;box-shadow:none}
+  body.embed .notch{display:none}
+  body.embed .demo-mark{display:none}
+</style>
+</head>
+<body class="stage">
+<script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');</script>
+<div class="device">
+  <div class="cap">管理端 · 公共区域资产</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="demo-mark">演示数据</div>
+    <div class="screen">
+
+      <div class="m-head">
+        <div class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.5-5.5-6.5-10a6.5 6.5 0 1 1 13 0c0 4.5-6.5 10-6.5 10z"/><circle cx="12" cy="11.5" r="2.4"/></svg>
+          <span>滨江片区 ▾</span>
+          <div class="m-bell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 9.5a6.5 6.5 0 1 0-13 0c0 5.5-2 6.5-2 6.5h17s-2-1-2-6.5z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
+            <span class="bdg">9</span>
+          </div>
+          <details class="esw">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h11l-3.5-3.5"/><path d="M17 16H6l3.5 3.5"/></svg></summary>
+            <div class="esw-menu">
+              <a href="m-admin-asset-home.html">资产首页</a>
+              <a href="../../00-整体需求/主页原型/m-admin-home.html">移动工作台</a>
+            </div>
+          </details>
+        </div>
+        <div class="big-lb">公共区域资产</div>
+        <div class="sub-line"><span>滨江片区</span><span>86 项设施</span></div>
+      </div>
+
+      <div class="m-sec" style="margin-top:14px">
+        <div class="st">公共区域</div>
+        <details class="area" open>
+          <summary><span>滨江3栋 1F 电梯厅</span><span class="num">4 项</span></summary>
+          <a class="aitem" href="m-admin-asset-detail.html"><span><span class="nm">客梯A</span><span class="tag">电梯</span></span><span class="tag warn">待维修</span></a>
+          <a class="aitem" href="m-admin-asset-detail.html"><span><span class="nm">楼层主照明</span><span class="tag">电气</span></span><span class="tag warn">待维修</span></a>
+          <a class="aitem" href="m-admin-asset-detail.html"><span><span class="nm">消防栓箱</span><span class="tag">消防</span></span><span class="tag green">正常</span></a>
+          <a class="aitem" href="m-admin-asset-detail.html"><span><span class="nm">应急照明灯</span><span class="tag">消防</span></span><span class="tag green">正常</span></a>
+        </details>
+        <details class="area">
+          <summary><span>地下车库 B1</span><span class="num">3 项</span></summary>
+          <a class="aitem" href="m-admin-asset-detail.html"><span><span class="nm">车库卷帘门</span><span class="tag">门禁</span></span><span class="tag green">正常</span></a>
+          <a class="aitem" href="m-admin-asset-detail.html"><span><span class="nm">充电桩#2</span><span class="tag">电气</span></span><span class="tag warn">待维修</span></a>
+          <a class="aitem" href="m-admin-asset-detail.html"><span><span class="nm">排污泵</span><span class="tag">给排水</span></span><span class="tag green">正常</span></a>
+        </details>
+        <details class="area">
+          <summary><span>屋顶水箱间</span><span class="num">2 项</span></summary>
+          <a class="aitem" href="m-admin-asset-detail.html"><span><span class="nm">生活水箱</span><span class="tag">给排水</span></span><span class="tag green">正常</span></a>
+          <a class="aitem" href="m-admin-asset-detail.html"><span><span class="nm">稳压泵</span><span class="tag">给排水</span></span><span class="tag blue">维修中</span></a>
+        </details>
+      </div>
+
+    </div>
+    <div class="m-tab" id="amsTab" data-variant="admin" data-active="home"></div>
+  </div>
+</div>
+<script src="../../00-整体需求/主页原型/assets/m-tab.js"></script>
+</body>
+</html>

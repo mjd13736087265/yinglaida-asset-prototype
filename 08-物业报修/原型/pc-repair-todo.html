@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工单待办 · 物业服务（报修） · 英莱达资产管理系统</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  /* 筛选 chips */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .fchip{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--ink2);cursor:pointer;background:var(--panel);user-select:none}
+  .fchip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .op.primary{color:#fff;background:var(--brand);border-radius:6px;padding:3px 10px;font-size:12px}
+  .filters .lbl{font-size:12.5px;color:var(--ink3);align-self:center;margin-right:2px}
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ========== 左侧导航（共享组件 nav.js 渲染） ========== -->
+  <aside class="sidebar" id="amsNav" data-active="repair-todo" data-ver="V1.3 原型 · 本期范围：物业报修（2026-09-26）"></aside>
+
+  <!-- ========== 主区域 ========== -->
+  <div class="main">
+
+    <!-- 顶栏 -->
+    <header class="topbar">
+      <div class="crumb"><span>物业服务（报修）/ </span>工单待办</div>
+      <div class="right">
+        <div class="scope">
+          片区范围：全部片区
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+        </div>
+        <div class="bell">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+          <span class="bdg">3</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="avatar">王</span>
+          <span style="color:var(--ink)">王建国 · 维修师傅</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 内容区 -->
+    <div class="content">
+
+      <p style="margin-bottom:16px"><span class="note">工单待办（维修人视角）：仅展示指派给我的工单；在移动管理端接单 / 同步进度与结果，PC 端可在此查看与跟进。当前以「王建国 · 维修师傅」演示角色</span></p>
+
+      <!-- 统计卡 -->
+      <div class="row">
+        <div class="kpi">
+          <div class="lb">待维修</div>
+          <div class="vl num" style="color:var(--orange)">3<small> 单</small></div>
+          <div class="sub">已指派待接单</div>
+        </div>
+        <div class="kpi">
+          <div class="lb">维修中</div>
+          <div class="vl num" style="color:var(--brand)">2<small> 单</small></div>
+          <div class="sub">我正在处理</div>
+        </div>
+        <div class="kpi">
+          <div class="lb">今日完成</div>
+          <div class="vl num" style="color:var(--green)">4<small> 单</small></div>
+          <div class="sub">本月累计 61</div>
+        </div>
+        <div class="kpi">
+          <div class="lb">超时</div>
+          <div class="vl num" style="color:var(--red)">1<small> 单</small></div>
+          <div class="sub">超预约时间</div>
+        </div>
+      </div>
+
+      <!-- 筛选 -->
+      <div class="filters">
+        <span class="lbl">状态</span>
+        <span class="fchip on">全部</span>
+        <span class="fchip">待维修</span>
+        <span class="fchip">维修中</span>
+        <span class="fchip">已完成</span>
+      </div>
+
+      <!-- 列表 -->
+      <div class="panel">
+        <div class="ph">
+          <h3>我的工单</h3>
+          <a class="more" href="pc-repair-handle.html">师傅处理 ›</a>
+        </div>
+        <div class="pb flush">
+          <table class="tb">
+            <thead>
+              <tr><th>单号</th><th>类型</th><th>房屋 / 地点</th><th>紧急</th><th>状态</th><th>预约</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num">BX-XQ05-2026-0041</td><td>公共</td><td>滨江 3栋 1F 电梯厅</td><td>普通</td>
+                <td><span class="tag blue">维修中</span></td><td class="num">立即维修</td>
+                <td><a class="op" href="pc-repair-handle.html" style="text-decoration:none">处理 ›</a></td>
+              </tr>
+              <tr>
+                <td class="num">BX-XQ05-2026-0037</td><td>房内</td><td>滨江 2栋-808</td><td>紧急</td>
+                <td><span class="tag orange">待维修</span></td><td class="num">09-26 15:00</td>
+                <td><a class="op primary" href="pc-repair-handle.html" style="text-decoration:none">开始 ›</a></td>
+              </tr>
+              <tr>
+                <td class="num">BX-XQ05-2026-0034</td><td>房内</td><td>滨江 1栋-1202</td><td>普通</td>
+                <td><span class="tag orange">待维修</span></td><td class="num">09-27 10:00</td>
+                <td><a class="op primary" href="pc-repair-handle.html" style="text-decoration:none">开始 ›</a></td>
+              </tr>
+              <tr>
+                <td class="num">BX-XQ05-2026-0030</td><td>公共</td><td>滨江 4栋 2F 走廊</td><td>普通</td>
+                <td><span class="tag red">超时</span></td><td class="num">09-25 14:00</td>
+                <td><a class="op primary" href="pc-repair-handle.html" style="text-decoration:none">补单 ›</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p style="margin-top:14px"><span class="note">「开始 ›」进入师傅处理页变更进度（接单 / 维修中 / 完成）并同步结果；「预约」列展示用户/调度填写的立即维修或预约维修时间。数据范围=当前维修人 + 所选片区</span></p>
+
+    </div>
+  </div>
+</div>
+
+<script src="../../00-整体需求/主页原型/assets/nav.js"></script>
+</body>
+</html>

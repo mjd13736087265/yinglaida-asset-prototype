@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移动管理端 · 工单待办 · 英莱达资管</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  .m-head .loc svg{width:16px;height:16px;flex-shrink:0}
+  .m-head .m-bell svg{width:17px;height:17px}
+  .m-stats .c .vl.orange{color:var(--orange)}
+  .m-stats .c .vl.blue{color:var(--brand)}
+  .m-stats .c .vl.red{color:var(--red)}
+  .m-sec .note{margin-top:12px}
+  .demo-mark{top:118px}
+  body.embed{display:block;padding:0;min-height:auto;background:transparent}
+  body.embed .cap{display:none}
+  body.embed .device{gap:0}
+  body.embed .phone{width:100%;height:100vh;border:0;border-radius:0;box-shadow:none}
+  body.embed .notch{display:none}
+</style>
+</head>
+<body class="stage">
+<script>
+  if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');
+</script>
+
+<div class="device">
+  <div class="cap">管理端 · 工单待办</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="demo-mark">演示数据</div>
+
+    <div class="screen">
+
+      <div class="m-head">
+        <div class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.5-5.5-6.5-10a6.5 6.5 0 1 1 13 0c0 4.5-6.5 10-6.5 10z"/><circle cx="12" cy="11.5" r="2.4"/></svg>
+          <span>全部片区 ▾</span>
+          <div class="m-bell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 9.5a6.5 6.5 0 1 0-13 0c0 5.5-2 6.5-2 6.5h17s-2-1-2-6.5z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
+            <span class="bdg">3</span>
+          </div>
+          <details class="esw">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h11l-3.5-3.5"/><path d="M17 16H6l3.5 3.5"/></svg></summary>
+            <div class="esw-menu">
+              <a href="pc-repair-todo.html">PC 管理端</a>
+              <a href="../../00-整体需求/主页原型/m-admin-home.html">移动工作台</a>
+            </div>
+          </details>
+        </div>
+        <div class="big-lb">维修工单</div>
+        <div class="big num">3<small> 单待维修</small></div>
+        <div class="sub-line"><span>维修中 <span class="num">2</span></span><span>超时 <span class="num">1</span></span></div>
+      </div>
+
+      <div class="m-stats">
+        <div class="c"><div class="lb">待维修</div><div class="vl num orange">3<small> 单</small></div></div>
+        <div class="c"><div class="lb">维修中</div><div class="vl num blue">2<small> 单</small></div></div>
+        <div class="c"><div class="lb">今日完成</div><div class="vl num green">4<small> 单</small></div></div>
+        <div class="c"><div class="lb">超时</div><div class="vl num red">1<small> 单</small></div></div>
+      </div>
+      <p style="margin:8px 14px 0"><span class="note">维修人视角：仅展示指派给我的工单；接单 / 同步进度与结果</span></p>
+
+      <div class="m-sec">
+        <div class="st">我的工单<a href="m-admin-repair-list.html" style="float:right;font-size:12px;color:var(--brand);text-decoration:none">全部工单 ›</a></div>
+        <a class="todo" href="m-admin-repair-detail.html">
+          <span class="dot" style="background:var(--orange)"></span>
+          <div class="grow">
+            <div class="t">BX-XQ05-2026-0037 · 滨江 2栋-808</div>
+            <div class="s">紧急 · 待维修 · 预约 09-26 15:00</div>
+          </div>
+          <span class="go">开始 ›</span>
+        </a>
+        <a class="todo" href="m-admin-repair-detail.html">
+          <span class="dot" style="background:var(--orange)"></span>
+          <div class="grow">
+            <div class="t">BX-XQ05-2026-0034 · 滨江 1栋-1202</div>
+            <div class="s">普通 · 待维修 · 预约 09-27 10:00</div>
+          </div>
+          <span class="go">开始 ›</span>
+        </a>
+        <a class="todo" href="m-admin-repair-detail.html">
+          <span class="dot" style="background:var(--brand)"></span>
+          <div class="grow">
+            <div class="t">BX-XQ05-2026-0041 · 滨江 3栋 1F</div>
+            <div class="s">公共 · 维修中 · 已更换驱动</div>
+          </div>
+          <span class="go">处理 ›</span>
+        </a>
+        <a class="todo" href="m-admin-repair-detail.html">
+          <span class="dot" style="background:var(--red)"></span>
+          <div class="grow">
+            <div class="t">BX-XQ05-2026-0030 · 滨江 4栋 2F</div>
+            <div class="s">公共 · 超时 · 预约 09-25 14:00</div>
+          </div>
+          <span class="go">补单 ›</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="m-tab" id="amsTab" data-variant="admin" data-active="home"></div>
+
+  </div>
+</div>
+
+<script src="../../00-整体需求/主页原型/assets/m-tab.js"></script>
+</body>
+</html>

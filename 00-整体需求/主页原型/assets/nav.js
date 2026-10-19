@@ -42,7 +42,8 @@
     meter:    icon('<path d="M13 2L5 13.5h5L10 22l8-11.5h-5L13 2z"/>'),
     service:  icon('<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.8 2.8-2-2 2.8-2.8z"/>'),
     approval: icon('<path d="M9 11.5l2 2 4-4.5"/><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/>'),
-    system:   icon('<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2-1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>')
+    system:   icon('<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2-1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>'),
+    asset:    icon('<path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>')
   };
   /* 子菜单组箭头（chevron，与组件图标同风格） */
   var ARR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>';
@@ -65,6 +66,11 @@
       { id: 'checkin',  text: '入住办理', href: root + '04-租务运营/原型/pc-checkin-list.html' },
       { id: 'tenant',   text: '租户管理', href: root + '04-租务运营/原型/pc-tenant-list.html' },
       { id: 'checkout', text: '退房办理', href: root + '04-租务运营/原型/pc-checkout-list.html' }
+    ] },
+    { id: 'asset',    text: '资产管理',       icon: IC.asset, children: [
+      { id: 'asset-home',   text: '资产总览', href: root + '07-资产管理/原型/pc-asset-home.html' },
+      { id: 'asset-list',   text: '资产台账', href: root + '07-资产管理/原型/pc-asset-list.html' },
+      { id: 'asset-repair', text: '维修记录', href: root + '07-资产管理/原型/pc-asset-repair-list.html' }
     ] },
     { g: '财务' },
     { id: 'contract', text: '合同管理',       icon: IC.contract, children: [
@@ -94,7 +100,14 @@
       { id: 'device-settings', text: '规则配置', href: root + '06-智能设备/原型/pc-meter-settings.html' }
     ] },
     { g: '服务' },
-    { id: 'service',  text: '物业服务（报修）', icon: IC.service },
+    { id: 'service',  text: '物业服务（报修）', icon: IC.service, children: [
+      { g: '调度 · 派单人' },
+      { id: 'repair-dispatch', text: '派单中心', href: root + '08-物业报修/原型/pc-repair-list.html' },
+      { id: 'repair-new',      text: '报修受理', href: root + '08-物业报修/原型/pc-repair-new.html' },
+      { g: '维修 · 维修人' },
+      { id: 'repair-todo',     text: '工单待办', href: root + '08-物业报修/原型/pc-repair-todo.html' },
+      { id: 'repair-handle',   text: '师傅处理', href: root + '08-物业报修/原型/pc-repair-handle.html' }
+    ] },
     { id: 'approval', text: '审批中心',       icon: IC.approval },
     { g: '系统' },
     { id: 'system',   text: '系统管理',       icon: IC.system }
@@ -116,6 +129,8 @@
   + '.mi-sub{display:flex;align-items:center;gap:10px;padding:9px 18px 9px 44px;font-size:13px;cursor:pointer;border-left:3px solid transparent;user-select:none;color:inherit;text-decoration:none}'
   + '.mi-sub:hover{background:var(--navy-hi);color:#fff}'
   + '.mi-sub.on{background:var(--navy-hi);color:#fff;border-left-color:#4f83ff}'
+  /* 子菜单内角色分组标题（如 调度·派单人 / 维修·维修人） */
+  + '.mi-sg{padding:13px 18px 5px 44px;font-size:11px;letter-spacing:.4px;color:#7d92b8;user-select:none}'
   /* 侧边栏「小程序码」入口与弹层 */
   + '.navqr{display:flex;align-items:center;gap:10px;margin:8px 12px 0;padding:9px 12px;border:1px dashed rgba(255,255,255,.28);border-radius:8px;font-size:13px;color:#c7d2e8;cursor:pointer;user-select:none}'
   + '.navqr:hover{background:var(--navy-hi);color:#fff}'
@@ -154,6 +169,7 @@
          + inner + '<span class="mi-arr">' + ARR + '</span></div>'
          + '<div class="mi-subs' + (kidOn ? ' open' : '') + '" data-group="' + it.id + '">';
       it.children.forEach(function (c) {
+        if (c.g) { h += '<div class="mi-sg">' + c.g + '</div>'; return; }
         if (c.id === active) {
           h += '<div class="mi-sub on">' + c.text + '</div>';
         } else {

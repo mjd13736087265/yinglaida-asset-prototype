@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移动管理端 · 派单中心 · 英莱达资管</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  .m-head .loc svg{width:16px;height:16px;flex-shrink:0}
+  .m-head .m-bell svg{width:17px;height:17px}
+  .m-stats .c .vl.orange{color:var(--orange)}
+  .m-stats .c .vl.blue{color:var(--brand)}
+  .m-sec .note{margin-top:12px}
+  .demo-mark{top:118px}
+  body.embed{display:block;padding:0;min-height:auto;background:transparent}
+  body.embed .cap{display:none}
+  body.embed .device{gap:0}
+  body.embed .phone{width:100%;height:100vh;border:0;border-radius:0;box-shadow:none}
+  body.embed .notch{display:none}
+</style>
+</head>
+<body class="stage">
+<script>
+  if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');
+</script>
+
+<div class="device">
+  <div class="cap">管理端 · 派单中心</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="demo-mark">演示数据</div>
+
+    <div class="screen">
+
+      <div class="m-head">
+        <div class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.5-5.5-6.5-10a6.5 6.5 0 1 1 13 0c0 4.5-6.5 10-6.5 10z"/><circle cx="12" cy="11.5" r="2.4"/></svg>
+          <span>全部片区 ▾</span>
+          <div class="m-bell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 9.5a6.5 6.5 0 1 0-13 0c0 5.5-2 6.5-2 6.5h17s-2-1-2-6.5z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
+            <span class="bdg">12</span>
+          </div>
+          <details class="esw">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h11l-3.5-3.5"/><path d="M17 16H6l3.5 3.5"/></svg></summary>
+            <div class="esw-menu">
+              <a href="pc-repair-list.html">PC 管理端</a>
+              <a href="../../00-整体需求/主页原型/m-admin-home.html">移动工作台</a>
+            </div>
+          </details>
+        </div>
+        <div class="big-lb">维修派单</div>
+        <div class="big num">12<small> 单待派</small></div>
+        <div class="sub-line"><span>今日新增 <span class="num">5</span></span><span>超时 <span class="num">0</span></span></div>
+      </div>
+
+      <div class="m-stats">
+        <div class="c"><div class="lb">待派单</div><div class="vl num orange">12<small> 单</small></div></div>
+        <div class="c"><div class="lb">处理中</div><div class="vl num blue">18<small> 单</small></div></div>
+        <div class="c"><div class="lb">已完成</div><div class="vl num green">236<small> 单</small></div></div>
+        <div class="c"><div class="lb">今日新增</div><div class="vl num">5<small> 单</small></div></div>
+      </div>
+      <div class="chips" id="fArea">
+        <div class="chip on" data-v="">全部片区</div>
+        <div class="chip" data-v="滨江">滨江</div>
+        <div class="chip" data-v="城东">城东</div>
+      </div>
+      <div class="chips" id="fTime">
+        <div class="chip on" data-v="">全部时间</div>
+        <div class="chip" data-v="3d">近3天</div>
+        <div class="chip" data-v="wk">本周</div>
+        <div class="chip" data-v="mo">本月</div>
+      </div>
+      <p style="margin:8px 14px 0"><span class="note">调度视角：待派单工单指派维修师傅，师傅接单后进入处理中</span></p>
+
+      <div class="m-sec">
+        <div class="st">待派单工单<a href="m-admin-repair-list.html" style="float:right;font-size:12px;color:var(--brand);text-decoration:none">全部工单 ›</a></div>
+        <a class="todo" href="m-admin-repair-detail.html" data-area="滨江" data-time="2026-09-25">
+          <span class="dot" style="background:var(--orange)"></span>
+          <div class="grow">
+            <div class="t">BX-XQ05-2026-0042 · 滨江 1栋-301</div>
+            <div class="s">张女士 · 空调不制冷 · <span class="num">09-25 14:20</span></div>
+          </div>
+          <span class="go">指派 ›</span>
+        </a>
+        <a class="todo" href="m-admin-repair-detail.html" data-area="滨江" data-time="2026-09-25">
+          <span class="dot" style="background:var(--orange)"></span>
+          <div class="grow">
+            <div class="t">BX-XQ05-2026-0039 · 滨江 2栋-606</div>
+            <div class="s">李先生 · 卫生间漏水 · <span class="num">09-25 10:05</span></div>
+          </div>
+          <span class="go">指派 ›</span>
+        </a>
+        <a class="todo" href="m-admin-repair-detail.html" data-area="城东" data-time="2026-09-25">
+          <span class="dot" style="background:var(--orange)"></span>
+          <div class="grow">
+            <div class="t">BX-XQ05-2026-0033 · 城东 1栋-205</div>
+            <div class="s">王同学 · 门锁失灵 · <span class="num">09-25 08:40</span></div>
+          </div>
+          <span class="go">指派 ›</span>
+        </a>
+        <a class="todo" href="m-admin-repair-detail.html" data-area="滨江" data-time="2026-09-24">
+          <span class="dot" style="background:var(--line)"></span>
+          <div class="grow">
+            <div class="t">BX-XQ05-2026-0031 · 滨江 3栋 2F</div>
+            <div class="s">公共 · 楼道灯不亮 · <span class="num">09-24 19:30</span></div>
+          </div>
+          <span class="go">指派 ›</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="m-tab" id="amsTab" data-variant="admin" data-active="home"></div>
+
+  </div>
+</div>
+
+<script src="../../00-整体需求/主页原型/assets/m-tab.js"></script>
+<script>
+  /* 派单中心：区域 + 时间筛选 */
+  var areaChips = document.querySelectorAll('#fArea .chip');
+  var timeChips = document.querySelectorAll('#fTime .chip');
+  var todos = document.querySelectorAll('.m-sec .todo');
+  function applyFilter(){
+    var a = document.querySelector('#fArea .chip.on').getAttribute('data-v');
+    var t = document.querySelector('#fTime .chip.on').getAttribute('data-v');
+    var base = new Date('2026-09-26');
+    todos.forEach(function(el){
+      var ea = el.getAttribute('data-area');
+      var et = el.getAttribute('data-time');
+      var d = new Date(et);
+      var diff = (base - d) / 86400000;
+      var okA = a==='' || ea===a;
+      var okT = t==='' || (t==='3d'&&diff<=3) || (t==='wk'&&d>=new Date('2026-09-21')) || (t==='mo'&&et.indexOf('2026-09')===0);
+      el.style.display = (okA&&okT) ? '' : 'none';
+    });
+  }
+  areaChips.forEach(function(c){ c.addEventListener('click', function(){ areaChips.forEach(function(x){ x.classList.remove('on'); }); c.classList.add('on'); applyFilter(); }); });
+  timeChips.forEach(function(c){ c.addEventListener('click', function(){ timeChips.forEach(function(x){ x.classList.remove('on'); }); c.classList.add('on'); applyFilter(); }); });
+</script>
+</body>
+</html>

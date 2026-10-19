@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移动管理端 · 后台填报 · 英莱达资管</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  .m-head .loc svg{width:16px;height:16px;flex-shrink:0}
+  .m-head .m-bell svg{width:17px;height:17px}
+  .demo-mark{top:118px}
+  .field{display:flex;flex-direction:column;gap:7px;margin:14px 14px 0}
+  .field .lab{font-size:13px;color:var(--ink2);font-weight:500}
+  .field .lab .req{color:var(--red);margin-left:2px}
+  .inp,.sel,.ta{width:100%;border:1px solid var(--line);border-radius:9px;padding:0 12px;font-size:14px;color:var(--ink);background:var(--panel);font-family:inherit}
+  .inp,.sel{height:40px}
+  .ta{padding:10px 12px;min-height:80px;resize:vertical;line-height:1.6}
+  .typ{display:flex;gap:10px}
+  .typ .fchip{padding:10px 0;border:1px solid var(--line);border-radius:9px;font-size:14px;color:var(--ink2);cursor:pointer;background:var(--panel);user-select:none;flex:1;text-align:center}
+  .typ .fchip.on{background:var(--brand-bg);border-color:var(--brand);color:var(--brand);font-weight:600}
+  .hide{display:none}
+  .up{display:flex;gap:10px}
+  .up .box{width:80px;height:80px;border:1px dashed var(--line);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--ink3);font-size:12px}
+  .btn{height:44px;border:none;border-radius:11px;background:var(--brand);color:#fff;font-size:15px;font-weight:500;cursor:pointer;margin:18px 14px 14px}
+  body.embed{display:block;padding:0;min-height:auto;background:transparent}
+  body.embed .cap{display:none}
+  body.embed .device{gap:0}
+  body.embed .phone{width:100%;height:100vh;border:0;border-radius:0;box-shadow:none}
+  body.embed .notch{display:none}
+</style>
+</head>
+<body class="stage">
+<script>
+  if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');
+</script>
+
+<div class="device">
+  <div class="cap">管理端 · 后台填报</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="demo-mark">演示数据</div>
+
+    <div class="screen">
+
+      <div class="m-head">
+        <div class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.5-5.5-6.5-10a6.5 6.5 0 1 1 13 0c0 4.5-6.5 10-6.5 10z"/><circle cx="12 cy="11.5" r="2.4"/></svg>
+          <span>全部片区 ▾</span>
+          <div class="m-bell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 9.5a6.5 6.5 0 1 0-13 0c0 5.5-2 6.5-2 6.5h17s-2-1-2-6.5z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
+            <span class="bdg">7</span>
+          </div>
+          <details class="esw">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h11l-3.5-3.5"/><path d="M17 16H6l3.5 3.5"/></svg></summary>
+            <div class="esw-menu">
+              <a href="pc-repair-new.html">PC 管理端</a>
+              <a href="../../00-整体需求/主页原型/m-user-home.html">移动用户端</a>
+            </div>
+          </details>
+        </div>
+        <div class="big-lb">后台代客填报</div>
+        <div class="big" style="font-size:18px">电话 / 前台报修录入</div>
+        <div class="sub-line"><span>提交后进入待派单</span></div>
+      </div>
+
+      <div class="field">
+        <span class="lab">报修人<span class="req">*</span></span>
+        <input class="xinp" value="张女士" placeholder="报修人姓名">
+      </div>
+      <div class="field">
+        <span class="lab">联系电话<span class="req">*</span></span>
+        <input class="xinp" value="138****6021" placeholder="手机号">
+      </div>
+
+      <div class="field">
+        <span class="lab">报修类型<span class="req">*</span></span>
+        <div class="typ" id="typ">
+          <span class="xchip on" data-v="room">房内报修</span>
+          <span class="xchip" data-v="public">公共报修</span>
+        </div>
+      </div>
+
+      <div class="field" id="f-room">
+        <span class="lab">选择房屋<span class="req">*</span></span>
+        <select class="sel">
+          <option>滨江 1栋-301（张女士 · 在租）</option>
+          <option>滨江 2栋-401（张女士 · 即将到期）</option>
+          <option>滨江 3栋-508（王同学 · 在租）</option>
+        </select>
+      </div>
+      <div class="field hide" id="f-public">
+        <span class="lab">报修地点<span class="req">*</span></span>
+        <input class="xinp" placeholder="如：滨江 3栋 1F 电梯厅">
+      </div>
+
+      <div class="field">
+        <span class="lab">报修类别</span>
+        <select class="sel">
+          <option>空调 / 制冷</option><option>水电 / 渗漏</option>
+          <option>门窗 / 五金</option><option>灯具 / 电器</option><option>其他</option>
+        </select>
+      </div>
+      <div class="field">
+        <span class="lab">问题描述<span class="req">*</span></span>
+        <textarea class="ta" placeholder="请描述故障现象…">卧室空调不制冷，运行灯亮但无冷风。</textarea>
+      </div>
+      <div class="field">
+        <span class="lab">现场照片</span>
+        <div class="up">
+          <div class="box">上传</div><div class="box">上传</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="lab">期望上门时间</span>
+        <div class="typ" id="visit">
+          <span class="xchip on" data-v="now">立即维修</span>
+          <span class="xchip" data-v="book">预约维修</span>
+        </div>
+        <input class="xinp hide" id="visitDate" type="date" placeholder="选择预约上门日期">
+      </div>
+
+      <button class="btn">提交报修</button>
+
+    </div>
+
+    <div class="m-tab" id="amsTab" data-variant="admin" data-active="home"></div>
+
+  </div>
+</div>
+
+<script src="../../00-整体需求/主页原型/assets/m-tab.js"></script>
+<script>
+  document.querySelectorAll('#typ .fchip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('#typ .fchip').forEach(function (x) { x.classList.remove('on') });
+      c.classList.add('on');
+      var v = c.getAttribute('data-v');
+      document.getElementById('f-room').classList.toggle('hide', v !== 'room');
+      document.getElementById('f-public').classList.toggle('hide', v !== 'public');
+    });
+  });
+
+  /* 期望上门：立即 / 预约时间 切换 */
+  document.querySelectorAll('#visit .fchip').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('#visit .fchip').forEach(function (x) { x.classList.remove('on') });
+      c.classList.add('on');
+      var show = c.getAttribute('data-v') === 'book';
+      document.getElementById('visitDate').classList.toggle('hide', !show);
+      if (!show) document.getElementById('visitDate').value = '';
+    });
+  });
+</script>
+</body>
+</html>

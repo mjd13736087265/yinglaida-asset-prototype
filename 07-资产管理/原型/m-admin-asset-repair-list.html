@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移动管理端 · 维修记录 · 英莱达资管</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  .m-head .loc svg{width:16px;height:16px;flex-shrink:0}
+  .m-head .m-bell svg{width:17px;height:17px}
+  .demo-mark{top:118px}
+  body.embed{display:block;padding:0;min-height:auto;background:transparent}
+  body.embed .cap{display:none}
+  body.embed .device{gap:0}
+  body.embed .phone{width:100%;height:100vh;border:0;border-radius:0;box-shadow:none}
+  body.embed .notch{display:none}
+  body.embed .demo-mark{display:none}
+</style>
+</head>
+<body class="stage">
+<script>if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');</script>
+<div class="device">
+  <div class="cap">管理端 · 维修记录</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="demo-mark">演示数据</div>
+    <div class="screen">
+
+      <div class="m-head">
+        <div class="loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.5-5.5-6.5-10a6.5 6.5 0 1 1 13 0c0 4.5-6.5 10-6.5 10z"/><circle cx="12" cy="11.5" r="2.4"/></svg>
+          <span>滨江片区 ▾</span>
+          <div class="m-bell">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 9.5a6.5 6.5 0 1 0-13 0c0 5.5-2 6.5-2 6.5h17s-2-1-2-6.5z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/></svg>
+            <span class="bdg">9</span>
+          </div>
+          <details class="esw">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h11l-3.5-3.5"/><path d="M17 16H6l3.5 3.5"/></svg></summary>
+            <div class="esw-menu">
+              <a href="m-admin-asset-home.html">资产首页</a>
+              <a href="../../00-整体需求/主页原型/m-admin-home.html">移动工作台</a>
+            </div>
+          </details>
+        </div>
+        <div class="big-lb">维修记录</div>
+        <div class="sub-line"><span>滨江片区</span><span>本月 14 次</span></div>
+      </div>
+
+      <div class="m-stats">
+        <div class="c"><div class="lb">本月维修</div><div class="vl num blue">14<small> 次</small></div></div>
+        <div class="c"><div class="lb">累计记录</div><div class="vl num">238<small> 次</small></div></div>
+        <div class="c"><div class="lb">保修内</div><div class="vl num green">9<small> 次</small></div></div>
+        <div class="c"><div class="lb">产生费用</div><div class="vl num orange">¥3,260</div></div>
+      </div>
+
+      <div class="m-sec" style="margin-top:14px">
+        <div class="st">全部维修记录</div>
+
+        <a class="card" href="m-admin-asset-detail.html" style="display:block;text-decoration:none;color:inherit">
+          <div class="row"><span class="k">客梯A · 滨江3栋1F电梯厅</span><span class="v num">¥0</span></div>
+          <div class="note">08-12 更换曳引机油 · 王建国 · 保修内</div>
+        </a>
+        <a class="card" href="m-admin-asset-detail.html" style="display:block;text-decoration:none;color:inherit">
+          <div class="row"><span class="k">楼层主照明 · 滨江3栋1F电梯厅</span><span class="v num">¥180</span></div>
+          <div class="note">08-09 整体更换 · 王建国 · 已过保</div>
+        </a>
+        <a class="card" href="m-admin-asset-detail.html" style="display:block;text-decoration:none;color:inherit">
+          <div class="row"><span class="k">电热水器 · 滨江3栋0501</span><span class="v num">¥320</span></div>
+          <div class="note">08-05 加热管更换 · 李伟</div>
+        </a>
+        <a class="card" href="m-admin-asset-detail.html" style="display:block;text-decoration:none;color:inherit">
+          <div class="row"><span class="k">稳压泵 · 屋顶水箱间</span><span class="v num">¥0</span></div>
+          <div class="note">08-02 密封件紧固 · 王建国 · 保修内</div>
+        </a>
+        <a class="card" href="m-admin-asset-detail.html" style="display:block;text-decoration:none;color:inherit">
+          <div class="row"><span class="k">充电桩#2 · 地下车库B1</span><span class="v num">待跟进</span></div>
+          <div class="note">07-28 通讯模块故障 · 李伟（待配件）</div>
+        </a>
+      </div>
+
+    </div>
+    <div class="m-tab" id="amsTab" data-variant="admin" data-active="home"></div>
+  </div>
+</div>
+<script src="../../00-整体需求/主页原型/assets/m-tab.js"></script>
+</body>
+</html>
