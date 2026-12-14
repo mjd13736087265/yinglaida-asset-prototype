@@ -3,280 +3,360 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
 <title>编辑业态 · 云谷人才公寓 · 英莱达资产管理系统</title>
 <link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
 <style>
-  /* ===== 页面级补充样式（仅取色 CSS 变量） ===== */
-  /* 片区范围选择（同 pc-home） */
-  .scope{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--ink2);font-size:13px;cursor:pointer}
-  .scope:hover{border-color:var(--brand);color:var(--brand)}
-
-  /* 楼栋结构配置行 */
-  .bld-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 34px;gap:12px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line2)}
-  .bld-row:last-of-type{border-bottom:none}
-  .bld-row .f-item{gap:5px}
-  .bld-row .subtotal{font-size:14px;color:var(--ink);font-weight:600;padding-bottom:9px;white-space:nowrap}
-  .bld-row .subtotal small{font-size:12px;color:var(--ink3);font-weight:400;margin-left:4px}
-  .bld-del{width:34px;height:36px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--ink3);display:flex;align-items:center;justify-content:center;cursor:pointer}
-  .bld-del:hover{border-color:var(--red);color:var(--red)}
-  .bld-add{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px dashed var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--ink2);font-size:13px;cursor:pointer;margin-top:12px}
-  .bld-add:hover{border-color:var(--brand);color:var(--brand)}
-  .bld-sum{margin-top:12px;font-size:13.5px;color:var(--ink2);display:flex;align-items:center;gap:8px}
-  .bld-sum b{color:var(--brand);font-weight:700}
-
-  /* 收款账户卡片 */
-  .acct-card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);padding:14px 16px;margin-top:12px}
-  .acct-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-  .acct-head .acct-name{font-size:14.5px;font-weight:600;color:var(--ink)}
-  .acct-head .acct-ops{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:12.5px}
-  .acct-head .acct-ops a.danger{color:var(--red)}
-  .acct-add{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px dashed var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--ink2);font-size:13px;cursor:pointer;margin-top:14px}
-  .acct-add:hover{border-color:var(--brand);color:var(--brand)}
+/* ===== 页面级补充样式（仅取色 CSS 变量） ===== */
+/* 片区范围选择（同 pc-home） */
+.scope{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--ink2);font-size:13px;cursor:pointer}
+.scope:hover{border-color:var(--brand);color:var(--brand)}
+/* 楼栋结构配置行 */
+.bld-row{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 34px;gap:12px;align-items:end;padding:12px 0;border-bottom:1px solid var(--line2)}
+.bld-row:last-of-type{border-bottom:none}
+.bld-row .f-item{gap:5px}
+.bld-row .subtotal{font-size:14px;color:var(--ink);font-weight:600;padding-bottom:9px;white-space:nowrap}
+.bld-row .subtotal small{font-size:12px;color:var(--ink3);font-weight:400;margin-left:4px}
+.bld-del{width:34px;height:36px;border:1px solid var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--ink3);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bld-del:hover{border-color:var(--red);color:var(--red)}
+.bld-add{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px dashed var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--ink2);font-size:13px;cursor:pointer;margin-top:12px}
+.bld-add:hover{border-color:var(--brand);color:var(--brand)}
+.bld-sum{margin-top:12px;font-size:13.5px;color:var(--ink2);display:flex;align-items:center;gap:8px}
+.bld-sum b{color:var(--brand);font-weight:700}
+/* 收款账户卡片 */
+.acct-card{border:1px solid var(--line);border-radius:var(--r-md);background:var(--panel);padding:14px 16px;margin-top:12px}
+.acct-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.acct-head .acct-name{font-size:14.5px;font-weight:600;color:var(--ink)}
+.acct-head .acct-ops{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:12.5px}
+.acct-head .acct-ops a.danger{color:var(--red)}
+.acct-add{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:1px dashed var(--line);border-radius:var(--r-sm);background:var(--panel);color:var(--ink2);font-size:13px;cursor:pointer;margin-top:14px}
+.acct-add:hover{border-color:var(--brand);color:var(--brand)}
+/* 用户端找房轮播图配置 */
+.banner-image-tools{margin-bottom:12px}
+.banner-image-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;max-width:660px}
+.banner-image-item{position:relative;height:96px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper)}
+.banner-image-item img{display:block;width:100%;height:100%;object-fit:cover}
+.banner-image-first{position:absolute;left:0;bottom:0;padding:3px 9px;border-radius:0 5px 0 0;background:var(--navy);color:#fff;font-size:12px;line-height:18px}
+.banner-image-del{position:absolute;top:6px;right:6px;display:flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.58);color:#fff;font-size:18px;line-height:1;cursor:pointer}
+.banner-image-del:hover{background:rgba(0,0,0,.78)}
+.banner-image-del:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.banner-image-empty{display:none;padding:24px 12px;border:1px dashed var(--line);border-radius:6px;background:var(--paper);color:var(--ink3);text-align:center}
+.banner-image-empty.show{display:block}
 </style>
 </head>
 <body>
 <div class="layout">
-
-  <!-- ========== 左侧导航 ========== -->
-  <aside class="sidebar" id="amsNav" data-active="area" data-ver="V1.1 原型 · 本期范围：片区管理"></aside>
-
-  <!-- ========== 主区域 ========== -->
-  <div class="main">
-
-    <!-- 顶栏 -->
-    <header class="topbar">
-      <div class="crumb"><span><a href="../../00-整体需求/主页原型/pc-home.html" style="color:inherit">首页</a> / <a href="pc-area-list.html" style="color:inherit">片区管理</a> / <a href="pc-area-detail.html" style="color:inherit">云谷创业园区</a> / </span>编辑业态</div>
-      <div class="right">
-        <div class="scope">
-          片区范围：全部片区
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
-        </div>
-        <div class="bell">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
-          <span class="bdg">6</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px">
-          <span class="avatar">陈</span>
-          <span style="color:var(--ink)">陈志远 · 运营主管</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- 内容区 -->
-    <div class="content">
-
-      <div class="panel">
-        <div class="form">
-
-          <!-- 基础信息 -->
-          <div class="f-sec">
-            <h4>基础信息</h4>
-            <div class="f-grid">
-              <div class="f-item">
-                <label><span class="req">*</span>业态名称</label>
-                <input class="inp" value="云谷人才公寓">
-                <span class="help">同一片区下允许存在多个同类型业态，名称需片区内唯一</span>
-              </div>
-              <div class="f-item">
-                <label><span class="req">*</span>业态编号</label>
-                <input class="inp num" value="GY">
-                <span class="help">用于收据编号拼接与其他模块引用，可修改</span>
-              </div>
-              <div class="f-item">
-                <label>所属片区</label>
-                <input class="inp ro" value="云谷创业园区" readonly>
-              </div>
-              <div class="f-item full">
-                <label><span class="req">*</span>业态类型</label>
-                <select class="sel">
-                  <option selected>公寓</option>
-                  <option>酒店</option>
-                  <option>停车场</option>
-                  <option>写字楼</option>
-                  <option>商业</option>
-                </select>
-                <span class="note" style="margin-top:4px">业态类型来源于 系统管理 - 字典配置，可按需增删；本期仅「公寓」类型开放后续管理功能</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 楼栋结构配置 -->
-          <div class="f-sec">
-            <h4>楼栋结构配置</h4>
-            <div class="f-grid">
-              <div class="f-item full">
-                <div class="bld-row">
-                  <div class="f-item"><label>楼栋名称</label><input class="inp" value="1 栋"></div>
-                  <div class="f-item"><label>层数</label><input class="inp num" value="10"></div>
-                  <div class="f-item"><label>每层间数</label><input class="inp num" value="10"></div>
-                  <div class="subtotal num">100 间<small>自动计算</small></div>
-                  <span class="bld-del"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7l1 13h9l1-13"/></svg></span>
-                </div>
-                <div class="bld-row">
-                  <div class="f-item"><label>楼栋名称</label><input class="inp" value="2 栋"></div>
-                  <div class="f-item"><label>层数</label><input class="inp num" value="10"></div>
-                  <div class="f-item"><label>每层间数</label><input class="inp num" value="10"></div>
-                  <div class="subtotal num">100 间<small>自动计算</small></div>
-                  <span class="bld-del"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7l1 13h9l1-13"/></svg></span>
-                </div>
-                <div class="bld-row">
-                  <div class="f-item"><label>楼栋名称</label><input class="inp" value="3 栋"></div>
-                  <div class="f-item"><label>层数</label><input class="inp num" value="6"></div>
-                  <div class="f-item"><label>每层间数</label><input class="inp num" value="10"></div>
-                  <div class="subtotal num">60 间<small>自动计算</small></div>
-                  <span class="bld-del"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7l1 13h9l1-13"/></svg></span>
-                </div>
-                <span class="bld-add">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-                  添加楼栋
-                </span>
-                <div class="bld-sum">共 <b class="num">3</b> 栋 · 合计 <b class="num">260</b> 间（层数 × 每层间数自动汇总）</div>
-                <span class="help" style="margin-top:6px">已存在房源/合同数据的楼栋不可删除，仅可停用；房间号按「楼层+序号」自动生成</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 收款配置 -->
-          <div class="f-sec">
-            <h4>收款配置</h4>
-            <div class="f-grid">
-              <div class="f-item full">
-                <span class="help">收款主体（抬头、收款账户）在业态层级维护，一个业态可配置多条收款账户</span>
-
-                <!-- 账户卡片 1：启发电器（默认） -->
-                <div class="acct-card">
-                  <div class="acct-head">
-                    <span class="acct-name">启发电器基本户</span>
-                    <span class="tag free">默认账户</span>
-                    <div class="acct-ops">
-                      <a href="javascript:void(0)">编辑</a>
-                      <a class="danger" href="javascript:void(0)">删除</a>
-                    </div>
-                  </div>
-                  <div class="f-grid">
-                    <div class="f-item">
-                      <label><span class="req">*</span>收款抬头</label>
-                      <input class="inp" value="启发电器有限公司">
-                    </div>
-                    <div class="f-item">
-                      <label><span class="req">*</span>账户名称</label>
-                      <input class="inp" value="启发电器基本户">
-                    </div>
-                    <div class="f-item">
-                      <label><span class="req">*</span>开户行</label>
-                      <input class="inp" value="中国工商银行杭州滨江支行">
-                    </div>
-                    <div class="f-item">
-                      <label><span class="req">*</span>银行账号</label>
-                      <input class="inp num" value="1202 0261 0900 6688 213">
-                    </div>
-                    <div class="f-item">
-                      <label><span class="req">*</span>账户类型</label>
-                      <select class="sel">
-                        <option selected>对公</option>
-                        <option>对私</option>
-                      </select>
-                    </div>
-                    <div class="f-item">
-                      <label>设为默认账户</label>
-                      <div style="display:flex;align-items:center;gap:8px;height:36px">
-                        <span class="switch on"></span>
-                        <span class="help">每个业态仅一个默认账户</span>
-                      </div>
-                    </div>
-                    <div class="f-item full">
-                      <label>备注</label>
-                      <input class="inp" value="租金及押金收款主账户">
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 账户卡片 2：启发工业 -->
-                <div class="acct-card">
-                  <div class="acct-head">
-                    <span class="acct-name">启发工业一般户</span>
-                    <div class="acct-ops">
-                      <a href="javascript:void(0)">编辑</a>
-                      <a class="danger" href="javascript:void(0)">删除</a>
-                    </div>
-                  </div>
-                  <div class="f-grid">
-                    <div class="f-item">
-                      <label><span class="req">*</span>收款抬头</label>
-                      <input class="inp" value="启发工业有限公司">
-                    </div>
-                    <div class="f-item">
-                      <label><span class="req">*</span>账户名称</label>
-                      <input class="inp" value="启发工业一般户">
-                    </div>
-                    <div class="f-item">
-                      <label><span class="req">*</span>开户行</label>
-                      <input class="inp" value="中国建设银行杭州云谷支行">
-                    </div>
-                    <div class="f-item">
-                      <label><span class="req">*</span>银行账号</label>
-                      <input class="inp num" value="3305 0166 4801 0000 527">
-                    </div>
-                    <div class="f-item">
-                      <label><span class="req">*</span>账户类型</label>
-                      <select class="sel">
-                        <option selected>对公</option>
-                        <option>对私</option>
-                      </select>
-                    </div>
-                    <div class="f-item">
-                      <label>设为默认账户</label>
-                      <div style="display:flex;align-items:center;gap:8px;height:36px">
-                        <span class="switch"></span>
-                        <span class="help">每个业态仅一个默认账户</span>
-                      </div>
-                    </div>
-                    <div class="f-item full">
-                      <label>备注</label>
-                      <input class="inp" value="企业大客户租金专用账户">
-                    </div>
-                  </div>
-                </div>
-
-                <span class="acct-add">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
-                  添加收款账户
-                </span>
-                <div style="margin-top:12px">
-                  <span class="note">用户端在线支付时默认选中默认账户，可切换；账户数据同时供收费管理·收款登记读取</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 备注 -->
-          <div class="f-sec">
-            <h4>备注</h4>
-            <div class="f-grid">
-              <div class="f-item full">
-                <label>业态备注</label>
-                <textarea class="ta">云谷人才公寓面向园区企业员工出租，主力户型为一居室与单间，配套共享食堂与健身房。</textarea>
-              </div>
-            </div>
-          </div>
-
-          <!-- 操作 -->
-          <div class="f-actions">
-            <a class="btn primary" href="pc-area-detail.html">保存</a>
-            <a class="btn ghost" href="pc-area-detail.html">取消</a>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- 页脚说明 -->
-      <div style="margin-top:16px">
-        <span class="note">楼栋结构属于业态（L2），不随片区（L1）；业态下已存在房源/合同数据时不可删除，仅可停用</span>
-      </div>
-
-    </div>
-  </div>
+<aside class="sidebar" id="amsNav" data-active="area" data-ver="V1.1 原型 · 本期范围：片区管理"></aside>
+<div class="main">
+<header class="topbar">
+<div class="crumb"><span><a href="../../00-整体需求/主页原型/pc-home.html" style="color:inherit">首页</a> / <a href="pc-area-list.html" style="color:inherit">片区管理</a> / <a href="pc-area-detail.html" style="color:inherit">云谷创业园区</a> / </span>编辑业态</div>
+<div class="right">
+<div class="scope">
+片区范围：全部片区
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg>
+</div>
+<div class="bell">
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+<span class="bdg">6</span>
+</div>
+<div style="display:flex;align-items:center;gap:8px">
+<span class="avatar">陈</span>
+<span style="color:var(--ink)">陈志远 · 运营主管</span>
+</div>
+</div>
+</header>
+<div class="content">
+<div class="panel">
+<div class="form">
+<div class="f-sec">
+<h4>基础信息</h4>
+<div class="f-grid">
+<div class="f-item">
+<label><span class="req">*</span>业态名称</label>
+<input class="inp" value="云谷人才公寓">
+<span class="help">同一片区下允许存在多个同类型业态，名称需片区内唯一</span>
+</div>
+<div class="f-item">
+<label><span class="req">*</span>业态编号</label>
+<input class="inp num" value="GY">
+<span class="help">用于收据编号拼接与其他模块引用，可修改</span>
+</div>
+<div class="f-item">
+<label>所属片区</label>
+<input class="inp ro" value="云谷创业园区" readonly>
+</div>
+<div class="f-item full">
+<label><span class="req">*</span>业态类型</label>
+<select class="sel">
+<option selected>公寓</option>
+<option>酒店</option>
+<option>停车场</option>
+<option>写字楼</option>
+<option>商业</option>
+</select>
+<span class="note" style="margin-top:4px">业态类型来源于 系统管理 - 字典配置，可按需增删；本期仅「公寓」类型开放后续管理功能</span>
+</div>
+</div>
+</div>
+<div class="f-sec">
+<h4>用户端找房轮播图（公寓）</h4>
+<div class="f-grid">
+<div class="f-item full">
+<div class="banner-image-tools">
+<button class="btn ghost" type="button" id="bannerImageUploadBtn">＋ 上传轮播图</button>
+<input type="file" id="bannerImageInput" accept="image/*" multiple hidden>
+</div>
+<div class="banner-image-list" id="bannerImageList">
+<div class="banner-image-item">
+<img src="assets/room-bedroom.svg" alt="轮播图：公寓卧室实景">
+<span class="banner-image-first">首图</span>
+<button class="banner-image-del" type="button" aria-label="删除公寓卧室轮播图" title="删除轮播图">×</button>
+</div>
+<div class="banner-image-item">
+<img src="assets/room-living.svg" alt="轮播图：公寓居住空间实景">
+<button class="banner-image-del" type="button" aria-label="删除公寓居住空间轮播图" title="删除轮播图">×</button>
+</div>
+<div class="banner-image-item">
+<img src="assets/room-lobby.svg" alt="轮播图：公寓公共区域实景">
+<button class="banner-image-del" type="button" aria-label="删除公寓公共区域轮播图" title="删除轮播图">×</button>
+</div>
+</div>
+<div class="banner-image-empty" id="bannerImageEmpty">暂无轮播图，用户端找房页不展示轮播区域</div>
+<span class="note">第一张默认为首图，用户端按图片顺序自动轮播，也可点击圆点或左右滑动切换；原型仅演示本地选择、预览与删除。</span>
+</div>
+</div>
+</div>
+<div class="f-sec">
+<h4>楼栋结构配置</h4>
+<div class="f-grid">
+<div class="f-item full">
+<div class="bld-row">
+<div class="f-item"><label>楼栋名称</label><input class="inp" value="1 栋"></div>
+<div class="f-item"><label>层数</label><input class="inp num" value="10"></div>
+<div class="f-item"><label>每层间数</label><input class="inp num" value="10"></div>
+<div class="subtotal num">100 间<small>自动计算</small></div>
+<span class="bld-del"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7l1 13h9l1-13"/></svg></span>
+</div>
+<div class="bld-row">
+<div class="f-item"><label>楼栋名称</label><input class="inp" value="2 栋"></div>
+<div class="f-item"><label>层数</label><input class="inp num" value="10"></div>
+<div class="f-item"><label>每层间数</label><input class="inp num" value="10"></div>
+<div class="subtotal num">100 间<small>自动计算</small></div>
+<span class="bld-del"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7l1 13h9l1-13"/></svg></span>
+</div>
+<div class="bld-row">
+<div class="f-item"><label>楼栋名称</label><input class="inp" value="3 栋"></div>
+<div class="f-item"><label>层数</label><input class="inp num" value="6"></div>
+<div class="f-item"><label>每层间数</label><input class="inp num" value="10"></div>
+<div class="subtotal num">60 间<small>自动计算</small></div>
+<span class="bld-del"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7l1 13h9l1-13"/></svg></span>
+</div>
+<span class="bld-add">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+添加楼栋
+</span>
+<div class="bld-sum">共 <b class="num">3</b> 栋 · 合计 <b class="num">260</b> 间（层数 × 每层间数自动汇总）</div>
+<span class="help" style="margin-top:6px">已存在房源/合同数据的楼栋不可删除，仅可停用；房间号按「楼层+序号」自动生成</span>
+</div>
+</div>
+</div>
+<div class="f-sec">
+<h4>收款配置</h4>
+<div class="f-grid">
+<div class="f-item full">
+<span class="help">收款主体（抬头、收款账户）在业态层级维护，一个业态可配置多条收款账户</span>
+<div class="acct-card">
+<div class="acct-head">
+<span class="acct-name">启发电器基本户</span>
+<span class="tag free">默认账户</span>
+<div class="acct-ops">
+<a href="javascript:void(0)">编辑</a>
+<a class="danger" href="javascript:void(0)">删除</a>
+</div>
+</div>
+<div class="f-grid">
+<div class="f-item">
+<label><span class="req">*</span>收款抬头</label>
+<input class="inp" value="启发电器有限公司">
+</div>
+<div class="f-item">
+<label><span class="req">*</span>账户名称</label>
+<input class="inp" value="启发电器基本户">
+</div>
+<div class="f-item">
+<label><span class="req">*</span>开户行</label>
+<input class="inp" value="中国工商银行杭州滨江支行">
+</div>
+<div class="f-item">
+<label><span class="req">*</span>银行账号</label>
+<input class="inp num" value="1202 0261 0900 6688 213">
+</div>
+<div class="f-item">
+<label><span class="req">*</span>账户类型</label>
+<select class="sel">
+<option selected>对公</option>
+<option>对私</option>
+</select>
+</div>
+<div class="f-item">
+<label>设为默认账户</label>
+<div style="display:flex;align-items:center;gap:8px;height:36px">
+<span class="switch on"></span>
+<span class="help">每个业态仅一个默认账户</span>
+</div>
+</div>
+<div class="f-item full">
+<label>备注</label>
+<input class="inp" value="租金及押金收款主账户">
+</div>
+</div>
+</div>
+<div class="acct-card">
+<div class="acct-head">
+<span class="acct-name">启发工业一般户</span>
+<div class="acct-ops">
+<a href="javascript:void(0)">编辑</a>
+<a class="danger" href="javascript:void(0)">删除</a>
+</div>
+</div>
+<div class="f-grid">
+<div class="f-item">
+<label><span class="req">*</span>收款抬头</label>
+<input class="inp" value="启发工业有限公司">
+</div>
+<div class="f-item">
+<label><span class="req">*</span>账户名称</label>
+<input class="inp" value="启发工业一般户">
+</div>
+<div class="f-item">
+<label><span class="req">*</span>开户行</label>
+<input class="inp" value="中国建设银行杭州云谷支行">
+</div>
+<div class="f-item">
+<label><span class="req">*</span>银行账号</label>
+<input class="inp num" value="3305 0166 4801 0000 527">
+</div>
+<div class="f-item">
+<label><span class="req">*</span>账户类型</label>
+<select class="sel">
+<option selected>对公</option>
+<option>对私</option>
+</select>
+</div>
+<div class="f-item">
+<label>设为默认账户</label>
+<div style="display:flex;align-items:center;gap:8px;height:36px">
+<span class="switch"></span>
+<span class="help">每个业态仅一个默认账户</span>
+</div>
+</div>
+<div class="f-item full">
+<label>备注</label>
+<input class="inp" value="企业大客户租金专用账户">
+</div>
+</div>
+</div>
+<span class="acct-add">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+添加收款账户
+</span>
+<div style="margin-top:12px">
+<span class="note">用户端在线支付时默认选中默认账户，可切换；账户数据同时供收费管理·收款登记读取</span>
+</div>
+</div>
+</div>
+</div>
+<div class="f-sec">
+<h4>备注</h4>
+<div class="f-grid">
+<div class="f-item full">
+<label>业态备注</label>
+<textarea class="ta">云谷人才公寓面向园区企业员工出租，主力户型为一居室与单间，配套共享食堂与健身房。</textarea>
+</div>
+</div>
+</div>
+<div class="f-actions">
+<a class="btn primary" href="pc-area-detail.html">保存</a>
+<a class="btn ghost" href="pc-area-detail.html">取消</a>
+</div>
+</div>
+</div>
+<div style="margin-top:16px">
+<span class="note">楼栋结构属于业态（L2），不随片区（L1）；业态下已存在房源/合同数据时不可删除，仅可停用</span>
+</div>
+</div>
+</div>
 </div>
 <script src="../../00-整体需求/主页原型/assets/nav.js"></script>
+<script>
+(function () {
+var list = document.getElementById('bannerImageList');
+var empty = document.getElementById('bannerImageEmpty');
+var uploadBtn = document.getElementById('bannerImageUploadBtn');
+var input = document.getElementById('bannerImageInput');
+function refreshImages() {
+var items = list.querySelectorAll('.banner-image-item');
+items.forEach(function (item, index) {
+var first = item.querySelector('.banner-image-first');
+var img = item.querySelector('img');
+var del = item.querySelector('.banner-image-del');
+if (index === 0 && !first) {
+first = document.createElement('span');
+first.className = 'banner-image-first';
+first.textContent = '首图';
+item.insertBefore(first, del);
+} else if (index > 0 && first) {
+first.remove();
+}
+del.setAttribute('aria-label', '删除' + (img.alt || '第 ' + (index + 1) + ' 张轮播图'));
+});
+list.hidden = items.length === 0;
+empty.classList.toggle('show', items.length === 0);
+}
+function addImage(src, name) {
+var item = document.createElement('div');
+var img = document.createElement('img');
+var del = document.createElement('button');
+item.className = 'banner-image-item';
+img.src = src;
+img.alt = name ? '轮播图：' + name : '轮播图';
+del.className = 'banner-image-del';
+del.type = 'button';
+del.title = '删除轮播图';
+del.textContent = '×';
+item.appendChild(img);
+item.appendChild(del);
+list.appendChild(item);
+refreshImages();
+}
+uploadBtn.addEventListener('click', function () { input.click(); });
+input.addEventListener('change', function () {
+var files = Array.from(input.files || []).filter(function (file) {
+return file.type.indexOf('image/') === 0;
+});
+var readers = files.map(function (file) {
+return new Promise(function (resolve) {
+var reader = new FileReader();
+reader.addEventListener('load', function () {
+resolve({ src: reader.result, name: file.name });
+});
+reader.addEventListener('error', function () { resolve(null); });
+reader.readAsDataURL(file);
+});
+});
+Promise.all(readers).then(function (images) {
+images.forEach(function (image) { if (image) addImage(image.src, image.name); });
+});
+input.value = '';
+});
+list.addEventListener('click', function (event) {
+var del = event.target.closest('.banner-image-del');
+if (!del || !list.contains(del)) return;
+del.closest('.banner-image-item').remove();
+refreshImages();
+});
+refreshImages();
+})();
+</script>
 </body>
 </html>
