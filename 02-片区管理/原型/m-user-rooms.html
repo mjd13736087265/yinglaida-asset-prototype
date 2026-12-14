@@ -3,22 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
 <title>移动用户端 · 找房列表 · 英莱达资管</title>
 <link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
 <style>
-  /* 页面级补充样式（仅使用 app.css 已定义的 CSS 变量取色） */
-  .w-top{display:flex;align-items:center;background:var(--panel);border-bottom:1px solid var(--line);padding:46px 14px 12px;flex-shrink:0}
-  .w-top .tt{flex:1;text-align:center;font-size:16px;font-weight:600}
+  /* 用户端「清爽海蓝」页面主题：仅覆盖当前页面，不改共享 app.css */
+  :root{--brand:#2f6bff;--brand-d:#1f4fcc;--brand-bg:#e8efff;--paper:#f3f6fc;--line:#d9e4f5;--line2:#e7edf7}
+  .screen{background:var(--paper)}
+  .w-top{display:flex;align-items:center;background:#eaf1ff;border-bottom:1px solid #d9e5fb;padding:46px 14px 12px;flex-shrink:0}
+  .w-top .tt{flex:1;text-align:center;font-size:16px;font-weight:700;color:var(--navy)}
   .w-top .side{width:32px;flex-shrink:0}
-  .u-search{margin:10px 14px 0;background:var(--line2);border-radius:999px;padding:9px 14px;display:flex;align-items:center;gap:8px;color:var(--ink3);font-size:13px;flex-shrink:0}
-  .u-search svg{width:16px;height:16px;flex-shrink:0}
-  /* 房源图渐变占位 */
-  .m-room .pic.p1{background:linear-gradient(135deg,var(--brand),var(--purple))}
-  .m-room .pic.p2{background:linear-gradient(135deg,var(--cyan),var(--green))}
-  .m-room .pic.p3{background:linear-gradient(135deg,var(--orange),var(--red))}
-  .m-room .pic.p4{background:linear-gradient(135deg,var(--brand),var(--cyan))}
-  .m-room .pic.p5{background:linear-gradient(135deg,var(--green),var(--purple))}
-  /* 白色顶栏下 demo-mark 反色 */
+  .u-search{margin:10px 14px 0;background:#fff;border:1px solid #dbe6f8;border-radius:999px;padding:9px 14px;display:flex;align-items:center;gap:8px;color:#65748b;font-size:13px;flex-shrink:0}
+  .u-search svg{width:16px;height:16px;flex-shrink:0;color:var(--brand)}
+  /* 找房顶部轮播与悬浮联系入口，图片由公寓业态配置 */
+  .room-carousel{margin:12px 14px 0;height:140px;border-radius:var(--r-md);position:relative;overflow:hidden;flex-shrink:0;background:#dce8f8;box-shadow:0 5px 16px rgba(31,79,204,.1);touch-action:pan-y}
+  .carousel-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s ease}
+  .carousel-slide.on{opacity:1;visibility:visible}
+  .carousel-slide img{display:block;width:100%;height:100%;object-fit:cover}
+  .carousel-dots{position:absolute;left:50%;bottom:9px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;padding:0 3px;border-radius:999px;background:rgba(15,28,51,.32);z-index:3}
+  .carousel-dot{width:22px;height:22px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .carousel-dot::before{content:"";width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:0 1px 3px rgba(15,28,51,.35);transition:width .2s,background .2s}
+  .carousel-dot.on::before{width:16px;background:#fff}
+  .carousel-dot:focus-visible{outline:2px solid #fff;outline-offset:-3px;border-radius:8px}
+  .carousel-contact{position:absolute;right:12px;bottom:12px;z-index:4;height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--brand-d);color:#fff;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 3px 10px rgba(15,28,51,.2)}
+  .carousel-contact svg{width:16px;height:16px}
+  .carousel-contact:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .consult-modal{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px}
+  .consult-modal[hidden]{display:none}
+  .consult-backdrop{position:absolute;inset:0;background:rgba(15,28,51,.48)}
+  .consult-dialog{position:relative;width:100%;max-width:280px;padding:26px 20px 22px;border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow-pop);text-align:center;border:1px solid var(--line)}
+  .consult-dialog h2{font-size:17px;color:var(--navy)}
+  .consult-dialog p{margin-top:14px;font-size:18px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .consult-close{position:absolute;top:3px;right:3px;width:44px;height:44px;border:0;background:transparent;color:var(--ink2);font-size:26px;line-height:1;cursor:pointer}
+  .consult-close:focus-visible{outline:2px solid var(--brand);outline-offset:-3px;border-radius:var(--r-sm)}
+  .chips .chip{background:#e6edf8;color:#52637e}
+  .chips .chip.on{background:var(--brand-d);color:#fff;font-weight:700}
+  /* 本地公寓实景缩略图，沿用共享样式中的 104×78 图片框 */
+  .m-sec{border:1px solid #e2eaf7;box-shadow:0 4px 14px rgba(31,79,204,.045)}
+  .m-room .pic{background:#e8eef8}
+  .m-room .pic>img{display:block;width:100%;height:100%;object-fit:cover}
+  .m-room .pic .tag{box-shadow:0 1px 3px rgba(15,28,51,.12)}
+  .m-room .t{color:var(--navy)}
+  .m-room .p{color:#b42318}
   .demo-mark{color:var(--ink3);border-color:var(--line)}
   /* 画板 iframe 无缝嵌入模式（?embed=1）：去手机壳与舞台底 */
   body.embed{display:block;padding:0;min-height:auto;background:transparent}
@@ -49,6 +75,22 @@
         <div class="side"></div>
       </div>
 
+      <!-- 找房顶部轮播：图片来自「公寓业态编辑 → 用户端找房轮播图」 -->
+      <div class="room-carousel" id="roomCarousel" aria-label="公寓实景轮播图">
+        <div class="carousel-slide on"><img src="assets/room-bedroom.svg" alt="云谷人才公寓卧室实景"></div>
+        <div class="carousel-slide"><img src="assets/room-living.svg" alt="云谷人才公寓居住空间实景"></div>
+        <div class="carousel-slide"><img src="assets/room-lobby.svg" alt="云谷人才公寓公共区域实景"></div>
+        <div class="carousel-dots" role="group" aria-label="切换轮播图片">
+          <button class="carousel-dot on" type="button" aria-label="切换到第 1 张" aria-pressed="true"></button>
+          <button class="carousel-dot" type="button" aria-label="切换到第 2 张" aria-pressed="false"></button>
+          <button class="carousel-dot" type="button" aria-label="切换到第 3 张" aria-pressed="false"></button>
+        </div>
+        <button class="carousel-contact" id="contactUs" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h3l1.5 4-2 1.5a14 14 0 0 0 5.5 5.5l1.5-2 4 1.5v3a2 2 0 0 1-2 2C11.3 19 5 12.7 5 5.5a2 2 0 0 1 2-2z"/></svg>
+          联系我们
+        </button>
+      </div>
+
       <!-- 搜索框 -->
       <div class="u-search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -58,8 +100,6 @@
       <!-- 筛选 chips -->
       <div class="chips">
         <div class="chip on">全部</div>
-        <div class="chip">可预订</div>
-        <div class="chip">热租中</div>
         <div class="chip">一室一厅</div>
         <div class="chip">两室一厅</div>
         <div class="chip num">¥1500 以下</div>
@@ -70,7 +110,7 @@
       <div class="m-sec">
 
         <a class="m-room" href="m-user-room.html" style="color:inherit">
-          <div class="pic p1"><span class="tag free">可预订</span></div>
+          <div class="pic p1"><img src="assets/room-bedroom.svg" alt="滨江青年公寓卧室实景"></div>
           <div class="grow">
             <div class="t">滨江青年公寓 · 一室一厅</div>
             <div class="s"><span class="num">45㎡</span> · 朝南 · 精装</div>
@@ -79,7 +119,7 @@
         </a>
 
         <a class="m-room" href="m-user-room.html" style="color:inherit">
-          <div class="pic p2"><span class="tag red">热租中</span></div>
+          <div class="pic p2"><img src="assets/room-living.svg" alt="高新人才公寓客厅实景"></div>
           <div class="grow">
             <div class="t">高新人才公寓 · 单间</div>
             <div class="s"><span class="num">32㎡</span> · 近地铁</div>
@@ -88,7 +128,7 @@
         </a>
 
         <a class="m-room" href="m-user-room.html" style="color:inherit">
-          <div class="pic p3"><span class="tag free">可预订</span></div>
+          <div class="pic p3"><img src="assets/room-lobby.svg" alt="大学城学府公寓公共区域实景"></div>
           <div class="grow">
             <div class="t">大学城学府公寓 · 两室一厅</div>
             <div class="s"><span class="num">68㎡</span> · 整租</div>
@@ -97,7 +137,7 @@
         </a>
 
         <a class="m-room" href="m-user-room.html" style="color:inherit">
-          <div class="pic p4"><span class="tag free">可预订</span></div>
+          <div class="pic p4"><img src="assets/room-wardrobe.svg" alt="临港海景公寓收纳空间实景"></div>
           <div class="grow">
             <div class="t">临港海景公寓 · 单间</div>
             <div class="s"><span class="num">35㎡</span> · 独立卫浴</div>
@@ -106,7 +146,7 @@
         </a>
 
         <a class="m-room" href="m-user-room.html" style="color:inherit">
-          <div class="pic p5"><span class="tag red">热租中</span></div>
+          <div class="pic p5"><img src="assets/room-wardrobe.svg" alt="城西阳光公寓收纳空间实景"></div>
           <div class="grow">
             <div class="t">城西阳光公寓 · 一室一厅</div>
             <div class="s"><span class="num">42㎡</span> · 押一付一</div>
@@ -121,9 +161,76 @@
     <!-- 底部 Tab（共享组件 m-tab.js 渲染，见 原型对接规范.md §7） -->
     <div class="m-tab" id="amsTab" data-variant="user" data-active="rooms"></div>
 
+    <!-- 联系我们：仅展示联系人文本 -->
+    <div class="consult-modal" id="consultModal" hidden>
+      <div class="consult-backdrop" id="consultBackdrop"></div>
+      <section class="consult-dialog" role="dialog" aria-modal="true" aria-labelledby="consultTitle">
+        <button class="consult-close" id="consultClose" type="button" aria-label="关闭联系我们弹层">×</button>
+        <h2 id="consultTitle">联系我们</h2>
+        <p>小芳：18268689707</p>
+      </section>
+    </div>
+
   </div>
 </div>
 
 <script src="../../00-整体需求/主页原型/assets/m-tab.js"></script>
+<script>
+(function(){
+  var root=document.getElementById('roomCarousel');
+  var slides=Array.prototype.slice.call(root.querySelectorAll('.carousel-slide'));
+  var dots=Array.prototype.slice.call(root.querySelectorAll('.carousel-dot'));
+  var modal=document.getElementById('consultModal');
+  var trigger=document.getElementById('contactUs');
+  var close=document.getElementById('consultClose');
+  var current=0;
+  var timer=null;
+  var touchX=null;
+  var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hoverCapable=window.matchMedia('(hover: hover)').matches;
+  var carouselHovered=false;
+  var carouselFocused=false;
+  function show(index){
+    current=(index+slides.length)%slides.length;
+    slides.forEach(function(slide,i){slide.classList.toggle('on',i===current)});
+    dots.forEach(function(dot,i){
+      dot.classList.toggle('on',i===current);
+      dot.setAttribute('aria-pressed',String(i===current));
+    });
+  }
+  function stop(){if(timer){clearInterval(timer);timer=null}}
+  function start(){
+    if(reduceMotion||document.hidden||!modal.hidden||carouselHovered||carouselFocused)return;
+    stop();
+    timer=setInterval(function(){show(current+1)},4500);
+  }
+  function openContact(){stop();modal.hidden=false;close.focus()}
+  function closeContact(){if(modal.hidden)return;modal.hidden=true;trigger.focus();start()}
+  dots.forEach(function(dot,index){dot.addEventListener('click',function(){show(index);start()})});
+  root.addEventListener('mouseenter',function(){if(!hoverCapable)return;carouselHovered=true;stop()});
+  root.addEventListener('mouseleave',function(){carouselHovered=false;start()});
+  root.addEventListener('focusin',function(){carouselFocused=true;stop()});
+  root.addEventListener('focusout',function(event){if(!root.contains(event.relatedTarget)){carouselFocused=false;start()}});
+  root.addEventListener('touchstart',function(event){touchX=event.changedTouches[0].clientX;stop()},{passive:true});
+  root.addEventListener('touchend',function(event){
+    if(touchX!==null){
+      var distance=event.changedTouches[0].clientX-touchX;
+      if(Math.abs(distance)>40)show(current+(distance<0?1:-1));
+    }
+    touchX=null;
+    start();
+  },{passive:true});
+  trigger.addEventListener('click',openContact);
+  close.addEventListener('click',closeContact);
+  document.getElementById('consultBackdrop').addEventListener('click',closeContact);
+  document.addEventListener('keydown',function(event){
+    if(modal.hidden)return;
+    if(event.key==='Escape'){event.preventDefault();closeContact()}
+    else if(event.key==='Tab'){event.preventDefault();close.focus()}
+  });
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else start()});
+  start();
+})();
+</script>
 </body>
 </html>
