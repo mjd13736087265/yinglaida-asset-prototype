@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>移动管理端 · 房源管理 · 英莱达资管</title>
+<link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
+<style>
+  /* 页面级补充样式（仅使用 app.css 已定义的 CSS 变量取色） */
+  .w-top{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;background:var(--panel);border-bottom:1px solid var(--line);padding:42px 10px 8px;flex-shrink:0}
+  .w-top .bk,.w-top .act{width:48px;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink);text-decoration:none}
+  .w-top .bk svg{width:20px;height:20px}
+  .w-top .tt{text-align:center;font-size:16px;font-weight:600}
+  .w-top .act{color:var(--brand);font-size:14px}
+  .demo-mark{color:var(--ink3);border-color:var(--line);top:86px}
+  /* 房源摘要 */
+  .rl-summary{margin:12px 14px 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:13px 8px 12px}
+  .rl-summary .sh{display:flex;align-items:center;gap:8px;padding:0 6px 11px;border-bottom:1px solid var(--line2)}
+  .rl-summary .sh b{font-size:15px;font-weight:600}
+  .rl-summary .sh span{margin-left:auto;font-size:12px;color:var(--ink2)}
+  .rl-stats{display:flex;padding-top:11px}
+  .rl-stat{flex:1;min-width:0;text-align:center}
+  .rl-stat+.rl-stat{border-left:1px solid var(--line2)}
+  .rl-stat .v{font-size:18px;font-weight:700;line-height:1.25}
+  .rl-stat .l{font-size:11.5px;color:var(--ink2);margin-top:4px;white-space:nowrap}
+  /* 搜索与状态筛选 */
+  .rl-search{height:46px;margin:12px 14px 0;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink3)}
+  .rl-search:focus-within{border-color:var(--brand)}
+  .rl-search svg{width:18px;height:18px;flex-shrink:0}
+  .rl-search input{width:100%;min-width:0;height:44px;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:13.5px}
+  .rl-search input::placeholder{color:var(--ink3)}
+  .filter-chips{margin:10px 14px 0;padding:0;gap:5px;background:transparent;border:0;overflow-x:auto}
+  .filter-chips .chip{min-height:44px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;border:0;font-family:inherit;cursor:pointer}
+  .filter-chips .chip:focus-visible,.rl-room:focus-visible,.w-top a:focus-visible,.room-add:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .rl-count{padding:10px 16px 0;font-size:12px;color:var(--ink3)}
+  /* 房源列表 */
+  .rl-list{margin:8px 14px 0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden}
+  .rl-room{display:flex;align-items:center;gap:10px;min-height:92px;padding:12px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line2)}
+  .rl-room:last-child{border-bottom:0}
+  .rl-room[hidden],.rl-list[hidden]{display:none}
+  .rl-room:hover{background:var(--paper)}
+  .rl-room .grow{flex:1;min-width:0}
+  .rl-room .rh{display:flex;align-items:center;gap:8px}
+  .rl-room .rh b{font-size:15px;font-weight:600}
+  .rl-room .meta{margin-top:5px;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+  .rl-room .sub{margin-top:3px;font-size:12px;color:var(--ink3)}
+  .rl-room .price{flex-shrink:0;text-align:right;color:var(--red);font-size:14px;font-weight:600;white-space:nowrap}
+  .rl-room .price small{display:block;margin-top:3px;color:var(--ink3);font-size:11px;font-weight:400}
+  .rl-room .go{width:16px;height:16px;flex-shrink:0;color:var(--ink3)}
+  .rl-empty{padding:34px 14px;text-align:center;color:var(--ink2)}
+  .rl-empty svg{display:block;width:32px;height:32px;margin:0 auto 10px;color:var(--ink3)}
+  .rl-empty b{display:block;font-size:14px;color:var(--ink)}
+  .rl-empty span{display:block;margin-top:5px;font-size:12px;color:var(--ink3)}
+  .room-add{display:block;min-height:48px;margin:12px 14px;padding:12px;text-align:center;border:1px dashed var(--line);border-radius:10px;background:var(--panel);font-size:13.5px;color:var(--ink2);text-decoration:none}
+  .room-add b{color:var(--brand);font-weight:600}
+  .rl-note{margin:0 14px 14px}
+  /* 画板 iframe 无缝嵌入模式（?embed=1）：去手机壳与舞台底 */
+  body.embed{display:block;padding:0;min-height:auto;background:transparent}
+  body.embed .cap{display:none}
+  body.embed .device{gap:0}
+  body.embed .phone{width:100%;height:100vh;border:0;border-radius:0;box-shadow:none}
+  body.embed .notch,body.embed .demo-mark{display:none}
+</style>
+</head>
+<body class="stage">
+<script>
+  if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');
+</script>
+
+<div class="device">
+  <div class="cap">管理端 · 房源管理</div>
+  <div class="phone">
+    <div class="notch"></div>
+    <div class="demo-mark">演示数据</div>
+
+    <div class="screen">
+      <!-- 白色顶栏 -->
+      <div class="w-top">
+        <a class="bk" href="m-admin-area-detail.html" aria-label="返回业态详情">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+        </a>
+        <div class="tt">房源管理</div>
+        <a class="act" href="m-admin-room.html?mode=new" title="新增房源（编辑演示）">新增</a>
+      </div>
+
+      <!-- 业态房源摘要 -->
+      <div class="rl-summary">
+        <div class="sh"><b>云谷人才公寓</b><span class="num">共 260 间 · 3 栋楼</span></div>
+        <div class="rl-stats">
+          <div class="rl-stat"><div class="v num">260</div><div class="l">全部房源</div></div>
+          <div class="rl-stat"><div class="v num">230</div><div class="l">在租</div></div>
+          <div class="rl-stat"><div class="v num">18</div><div class="l">空置</div></div>
+          <div class="rl-stat"><div class="v num">8</div><div class="l">即将到期</div></div>
+          <div class="rl-stat"><div class="v num">4</div><div class="l">维修中</div></div>
+        </div>
+      </div>
+
+      <!-- 搜索：房号 / 承租人 -->
+      <label class="rl-search" for="roomSearch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="roomSearch" type="search" placeholder="输入房号 / 承租人" autocomplete="off">
+      </label>
+
+      <!-- 状态筛选 -->
+      <div class="chips filter-chips" id="roomFilters" aria-label="房源状态筛选">
+        <button class="chip on" type="button" data-status="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-status="rent" aria-pressed="false">在租</button>
+        <button class="chip" type="button" data-status="free" aria-pressed="false">空置</button>
+        <button class="chip" type="button" data-status="due" aria-pressed="false">即将到期</button>
+        <button class="chip" type="button" data-status="fix" aria-pressed="false">维修中</button>
+      </div>
+
+      <div class="rl-count" id="roomCount" aria-live="polite">当前显示 8 条演示房源</div>
+
+      <!-- 房源列表：整行进入房间详情 -->
+      <div class="rl-list" id="roomList">
+        <a class="rl-room" href="m-admin-room.html" data-status="rent" data-search="1栋 301 张女士">
+          <div class="grow">
+            <div class="rh"><b class="num">1 栋 - 301</b><span class="tag rent">在租</span></div>
+            <div class="meta">一室一厅 · <span class="num">45㎡</span> · 张女士</div>
+            <div class="sub">朝南 · 精装 · 押一付一</div>
+          </div>
+          <div class="price num">¥1,850<small>/ 月</small></div>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a class="rl-room" href="m-admin-room.html" data-status="rent" data-search="1栋 302 李先生">
+          <div class="grow">
+            <div class="rh"><b class="num">1 栋 - 302</b><span class="tag rent">在租</span></div>
+            <div class="meta">一室一厅 · <span class="num">45㎡</span> · 李先生</div>
+            <div class="sub">朝南 · 精装 · 押一付一</div>
+          </div>
+          <div class="price num">¥1,850<small>/ 月</small></div>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a class="rl-room" href="m-admin-room.html" data-status="due" data-search="1栋 303 即将到期 剩21天">
+          <div class="grow">
+            <div class="rh"><b class="num">1 栋 - 303</b><span class="tag due">即将到期</span></div>
+            <div class="meta">一室一厅 · <span class="num">45㎡</span></div>
+            <div class="sub">租约即将到期 · 剩 <span class="num">21</span> 天</div>
+          </div>
+          <div class="price num">¥1,800<small>/ 月</small></div>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a class="rl-room" href="m-admin-room.html" data-status="free" data-search="1栋 304 空置">
+          <div class="grow">
+            <div class="rh"><b class="num">1 栋 - 304</b><span class="tag free">空置</span></div>
+            <div class="meta">一室一厅 · <span class="num">45㎡</span></div>
+            <div class="sub">已保洁 · 可随时看房</div>
+          </div>
+          <div class="price num">¥1,750<small>/ 月</small></div>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a class="rl-room" href="m-admin-room.html" data-status="rent" data-search="1栋 305 陈先生">
+          <div class="grow">
+            <div class="rh"><b class="num">1 栋 - 305</b><span class="tag rent">在租</span></div>
+            <div class="meta">两室一厅 · <span class="num">60㎡</span> · 陈先生</div>
+            <div class="sub">朝南 · 精装 · 押一付一</div>
+          </div>
+          <div class="price num">¥2,350<small>/ 月</small></div>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a class="rl-room" href="m-admin-room.html" data-status="fix" data-search="1栋 306 维修中">
+          <div class="grow">
+            <div class="rh"><b class="num">1 栋 - 306</b><span class="tag fix">维修中</span></div>
+            <div class="meta">一室一厅 · <span class="num">45㎡</span></div>
+            <div class="sub">设施检修 · 暂停出租</div>
+          </div>
+          <div class="price num">¥1,800<small>/ 月</small></div>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a class="rl-room" href="m-admin-room.html" data-status="rent" data-search="1栋 307 周女士">
+          <div class="grow">
+            <div class="rh"><b class="num">1 栋 - 307</b><span class="tag rent">在租</span></div>
+            <div class="meta">一室一厅 · <span class="num">45㎡</span> · 周女士</div>
+            <div class="sub">朝北 · 精装 · 押一付一</div>
+          </div>
+          <div class="price num">¥1,800<small>/ 月</small></div>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a class="rl-room" href="m-admin-room.html" data-status="free" data-search="1栋 308 空置">
+          <div class="grow">
+            <div class="rh"><b class="num">1 栋 - 308</b><span class="tag free">空置</span></div>
+            <div class="meta">一室一厅 · <span class="num">45㎡</span></div>
+            <div class="sub">待出租 · 已开启对客展示</div>
+          </div>
+          <div class="price num">¥1,750<small>/ 月</small></div>
+          <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <!-- 无匹配结果 -->
+      <div class="rl-list rl-empty" id="roomEmpty" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6"/></svg>
+        <b>未找到匹配房源</b>
+        <span>请更换房号、承租人或状态筛选条件</span>
+      </div>
+
+      <a class="room-add" href="m-admin-room.html?mode=new"><b>＋ 新增房源</b> · 进入房源编辑演示</a>
+      <div class="note rl-note">当前展示 1 栋 3 层演示数据；点击任意房源进入 1 栋 - 301 详情演示</div>
+    </div>
+
+    <!-- 底部 Tab（共享组件 m-tab.js 渲染，见 原型对接规范.md §7） -->
+    <div class="m-tab" id="amsTab" data-variant="admin" data-active="area"></div>
+  </div>
+</div>
+
+<script src="../../00-整体需求/主页原型/assets/m-tab.js"></script>
+<script>
+  (function () {
+    var search = document.getElementById('roomSearch');
+    var filters = document.getElementById('roomFilters');
+    var rooms = Array.prototype.slice.call(document.querySelectorAll('.rl-room'));
+    var list = document.getElementById('roomList');
+    var empty = document.getElementById('roomEmpty');
+    var count = document.getElementById('roomCount');
+    var activeStatus = 'all';
+
+    function applyFilters() {
+      var keyword = search.value.trim().toLowerCase().replace(/\s+/g, '');
+      var visible = 0;
+      rooms.forEach(function (room) {
+        var statusMatches = activeStatus === 'all' || room.dataset.status === activeStatus;
+        var haystack = (room.dataset.search + ' ' + room.textContent).toLowerCase().replace(/\s+/g, '');
+        var keywordMatches = !keyword || haystack.indexOf(keyword) !== -1;
+        var show = statusMatches && keywordMatches;
+        room.hidden = !show;
+        if (show) visible += 1;
+      });
+      list.hidden = visible === 0;
+      empty.hidden = visible !== 0;
+      count.textContent = visible > 0 ? '当前显示 ' + visible + ' 条演示房源' : '当前没有匹配的演示房源';
+    }
+
+    search.addEventListener('input', applyFilters);
+    filters.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-status]');
+      if (!button) return;
+      activeStatus = button.dataset.status;
+      filters.querySelectorAll('button[data-status]').forEach(function (item) {
+        var selected = item === button;
+        item.classList.toggle('on', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+      applyFilters();
+    });
+  }());
+</script>
+</body>
+</html>
