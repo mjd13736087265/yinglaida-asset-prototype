@@ -3,27 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
 <title>移动用户端 · 房源详情 · 英莱达资管</title>
 <link rel="stylesheet" href="../../00-整体需求/主页原型/assets/app.css">
 <style>
-  /* 页面级补充样式（仅使用 app.css 已定义的 CSS 变量取色） */
-  /* 顶部渐变图区 */
-  .hero{height:220px;background:linear-gradient(135deg,var(--brand),var(--purple));position:relative;flex-shrink:0;color:#fff}
-  .hero .h-back{position:absolute;top:46px;left:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;color:#fff}
+  /* 用户端「清爽海蓝」页面主题：仅覆盖当前页面，不改共享 app.css */
+  :root{--brand:#2f6bff;--brand-d:#1f4fcc;--brand-bg:#e8efff;--paper:#f3f6fc;--line:#d9e4f5;--line2:#e7edf7}
+  .screen{background:var(--paper)}
+  .m-sec{border:1px solid #e2eaf7;box-shadow:0 4px 14px rgba(31,79,204,.045)}
+  /* 顶部实景图区 */
+  .hero{height:220px;background:var(--navy);position:relative;flex-shrink:0;color:#fff;isolation:isolate}
+  .hero .h-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;z-index:0}
+  .hero .h-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,28,51,.06) 38%,rgba(15,28,51,.68) 100%);pointer-events:none;z-index:1}
+  .hero .h-back{position:absolute;top:46px;left:14px;width:34px;height:34px;border-radius:50%;background:rgba(15,28,51,.38);display:flex;align-items:center;justify-content:center;color:#fff;z-index:3}
   .hero .h-back svg{width:18px;height:18px}
-  .hero .tag.free{position:absolute;top:50px;right:14px}
-  .hero .h-loc{position:absolute;left:16px;bottom:32px;font-size:12px;opacity:.92;display:flex;align-items:center;gap:4px}
-  .hero .h-loc svg{width:14px;height:14px}
+  .hero .h-loc{position:absolute;left:16px;right:16px;bottom:32px;font-size:12px;display:flex;align-items:center;gap:4px;text-shadow:0 1px 3px rgba(0,0,0,.8);z-index:2}
+  .hero .h-loc svg{width:14px;height:14px;flex-shrink:0}
+  /* 图片切换缩略图：置于位置文本上方，不改变图片区尺寸 */
+  .hero .h-gallery{position:absolute;top:96px;right:14px;display:flex;gap:6px;z-index:3}
+  .hero .h-thumb{width:44px;height:44px;padding:2px;border:2px solid rgba(255,255,255,.72);border-radius:9px;background:rgba(15,28,51,.4);overflow:hidden;cursor:pointer;opacity:.82}
+  .hero .h-thumb img{display:block;width:100%;height:100%;object-fit:cover;border-radius:4px}
+  .hero .h-thumb.is-active{border-color:#fff;box-shadow:0 0 0 2px var(--brand);opacity:1}
+  .hero .h-thumb:focus-visible{outline:3px solid #fff;outline-offset:2px;opacity:1}
   /* demo-mark 移至返回按钮右侧，避免与右上标签重叠 */
   .demo-mark{left:60px;right:auto;top:52px}
   /* 上叠信息卡 */
   .h-card{background:var(--panel);border-radius:var(--r-lg) var(--r-lg) 0 0;margin:-20px 0 0;padding:16px 16px 14px;position:relative;z-index:5}
-  .h-card .t{font-size:17px;font-weight:700}
+  .h-card .t{font-size:17px;font-weight:700;color:var(--navy)}
   .h-card .pr{display:flex;align-items:baseline;gap:10px;margin-top:8px}
-  .h-card .pr .p{color:var(--red);font-size:22px;font-weight:700;line-height:1.2}
+  .h-card .pr .p{color:#b42318;font-size:22px;font-weight:700;line-height:1.2}
   .h-card .pr .p small{font-size:12px;color:var(--ink3);font-weight:400}
   .h-card .pr .dp{font-size:12px;color:var(--ink2)}
   .tag-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .tag-row .chip{background:var(--brand-bg);color:var(--brand-d);font-weight:600}
   /* 配套设施 */
   .feats{display:flex;flex-wrap:wrap;background:var(--panel);padding:4px 14px 16px}
   .feats .ft{flex:0 0 25%;display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--ink2);padding:8px 0}
@@ -35,6 +47,21 @@
   /* 列表行内跳转链接（查看合同） */
   .m-rows a.r{color:inherit;text-decoration:none}
   .m-rows .r .v.lk{color:var(--brand)}
+  /* 底部静态分享入口、联系我们与联系我们 */
+  .m-cta{gap:7px;padding-left:10px;padding-right:10px}
+  .m-cta .btn{min-width:0;padding:0 8px;font-size:14px}
+  .m-cta .btn.primary{background:var(--brand-d);color:#fff;font-weight:700}
+  .m-cta .share-static{cursor:default;color:var(--brand-d);background:var(--brand-bg);border-color:#cbdcff}
+  .m-cta .share-static:hover{color:var(--brand-d);border-color:#cbdcff}
+  /* 联系我们文本弹层 */
+  .consult-modal{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px}
+  .consult-modal[hidden]{display:none}
+  .consult-backdrop{position:absolute;inset:0;background:rgba(15,28,51,.48)}
+  .consult-dialog{position:relative;width:100%;max-width:280px;padding:26px 20px 22px;border-radius:var(--r-md);background:var(--panel);box-shadow:var(--shadow-pop);text-align:center}
+  .consult-dialog h2{font-size:17px;color:var(--navy)}
+  .consult-dialog p{margin-top:14px;font-size:18px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .consult-close{position:absolute;top:3px;right:3px;width:44px;height:44px;border:0;background:transparent;color:var(--ink2);font-size:26px;line-height:1;cursor:pointer}
+  .consult-close:focus-visible{outline:2px solid var(--brand);outline-offset:-3px;border-radius:var(--r-sm)}
   /* 画板 iframe 无缝嵌入模式（?embed=1）：去手机壳与舞台底 */
   body.embed{display:block;padding:0;min-height:auto;background:transparent}
   body.embed .cap{display:none}
@@ -56,12 +83,19 @@
 
     <div class="screen">
 
-      <!-- 顶部渐变图区 -->
+      <!-- 顶部实景图区 -->
       <div class="hero">
-        <a class="h-back" href="m-user-rooms.html">
+        <img class="h-main" id="roomMainImage" src="assets/room-bedroom.svg" alt="滨江青年公寓卧室实景">
+        <div class="h-shade" aria-hidden="true"></div>
+        <a class="h-back" href="m-user-rooms.html" aria-label="返回找房列表">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
         </a>
-        <span class="tag free">可预订</span>
+        <div class="h-gallery" role="group" aria-label="切换房源实景图片">
+          <button class="h-thumb is-active" type="button" data-src="assets/room-bedroom.svg" data-alt="滨江青年公寓卧室实景" aria-label="查看卧室照片" aria-pressed="true"><img src="assets/room-bedroom.svg" alt=""></button>
+          <button class="h-thumb" type="button" data-src="assets/room-living.svg" data-alt="滨江青年公寓客厅实景" aria-label="查看客厅照片" aria-pressed="false"><img src="assets/room-living.svg" alt=""></button>
+          <button class="h-thumb" type="button" data-src="assets/room-lobby.svg" data-alt="滨江青年公寓公共区域实景" aria-label="查看公共区域照片" aria-pressed="false"><img src="assets/room-lobby.svg" alt=""></button>
+          <button class="h-thumb" type="button" data-src="assets/room-wardrobe.svg" data-alt="滨江青年公寓收纳空间实景" aria-label="查看收纳空间照片" aria-pressed="false"><img src="assets/room-wardrobe.svg" alt=""></button>
+        </div>
         <div class="h-loc">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.1-6-9.5a6 6 0 1 1 12 0C18 15.9 12 21 12 21z"/><circle cx="12" cy="11.5" r="2.2"/></svg>
           滨江科创园区 · 滨江人才公寓
@@ -128,7 +162,7 @@
           <span>书桌</span>
         </div>
         <div class="ft">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5a13 13 0 0 1 17 0"/><path d="M6.5 13a8.5 8.5 0 0 1 11 0"/><path d="M9.5 16.5a4 4 0 0 1 5 0"/><circle cx="12" cy="19.5" r="1"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5a13 13 0 0 1 17 0"/><path d="M6.5 13a8.5 8.5 0 0 1 11 0"/><path d="M9.5 16.5a4.5 4.5 0 0 1 5 0"/><circle cx="12" cy="19.5" r="1"/></svg>
           <span>WiFi</span>
         </div>
       </div>
@@ -143,16 +177,118 @@
 
     <!-- 底部操作栏 -->
     <div class="m-cta">
-      <div class="btn ghost">电话咨询</div>
-      <div class="btn primary">预约看房</div>
+      <div class="btn ghost share-static" aria-disabled="true" title="原型静态入口，无分享交互">分享</div>
+      <button class="btn primary" id="contactUs" type="button">联系我们</button>
     </div>
 
     <!-- 底部 Tab（共享组件 m-tab.js 渲染，见 原型对接规范.md §7） -->
     <div class="m-tab" id="amsTab" data-variant="user" data-active="room"></div>
 
+    <!-- 联系我们：仅展示文本，不提供拨打或复制功能 -->
+    <div class="consult-modal" id="consultModal" hidden>
+      <div class="consult-backdrop" id="consultBackdrop"></div>
+      <section class="consult-dialog" role="dialog" aria-modal="true" aria-labelledby="consultTitle">
+        <button class="consult-close" id="consultClose" type="button" aria-label="关闭联系我们弹层">×</button>
+        <h2 id="consultTitle">联系我们</h2>
+        <p>小芳：18268689707</p>
+      </section>
+    </div>
+
   </div>
 </div>
 
 <script src="../../00-整体需求/主页原型/assets/m-tab.js"></script>
+<script>
+(function(){
+  var mainImage=document.getElementById('roomMainImage');
+  var thumbs=Array.prototype.slice.call(document.querySelectorAll('.h-thumb'));
+  function activateThumb(thumb){
+    mainImage.src=thumb.getAttribute('data-src');
+    mainImage.alt=thumb.getAttribute('data-alt');
+    thumbs.forEach(function(item){
+      var active=item===thumb;
+      item.classList.toggle('is-active',active);
+      item.setAttribute('aria-pressed',String(active));
+    });
+  }
+  var hero=document.querySelector('.hero');
+  var galleryTimer=null;
+  var galleryTouchX=null;
+  var reduceGalleryMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var galleryHoverCapable=window.matchMedia('(hover: hover)').matches;
+  var galleryHovered=false;
+  var galleryFocused=false;
+  function stopGallery(){if(galleryTimer){clearInterval(galleryTimer);galleryTimer=null}}
+  function startGallery(){
+    if(reduceGalleryMotion||document.hidden||!document.getElementById('consultModal').hidden||galleryHovered||galleryFocused)return;
+    stopGallery();
+    galleryTimer=setInterval(function(){
+      var current=thumbs.indexOf(document.querySelector('.h-thumb.is-active'));
+      activateThumb(thumbs[(current+1)%thumbs.length]);
+    },4500);
+  }
+  thumbs.forEach(function(thumb,index){
+    thumb.addEventListener('click',function(){activateThumb(thumb);startGallery()});
+    thumb.addEventListener('keydown',function(event){
+      var nextIndex;
+      if(event.key==='ArrowRight'||event.key==='ArrowDown')nextIndex=(index+1)%thumbs.length;
+      if(event.key==='ArrowLeft'||event.key==='ArrowUp')nextIndex=(index-1+thumbs.length)%thumbs.length;
+      if(nextIndex!==undefined){
+        event.preventDefault();
+        thumbs[nextIndex].focus();
+        activateThumb(thumbs[nextIndex]);
+        startGallery();
+      }
+    });
+  });
+  hero.addEventListener('mouseenter',function(){if(!galleryHoverCapable)return;galleryHovered=true;stopGallery()});
+  hero.addEventListener('mouseleave',function(){galleryHovered=false;startGallery()});
+  hero.addEventListener('focusin',function(){galleryFocused=true;stopGallery()});
+  hero.addEventListener('focusout',function(event){if(!hero.contains(event.relatedTarget)){galleryFocused=false;startGallery()}});
+  hero.addEventListener('touchstart',function(event){galleryTouchX=event.changedTouches[0].clientX;stopGallery()},{passive:true});
+  hero.addEventListener('touchend',function(event){
+    if(galleryTouchX!==null){
+      var distance=event.changedTouches[0].clientX-galleryTouchX;
+      if(Math.abs(distance)>40){
+        var current=thumbs.indexOf(document.querySelector('.h-thumb.is-active'));
+        activateThumb(thumbs[(current+(distance<0?1:-1)+thumbs.length)%thumbs.length]);
+      }
+    }
+    galleryTouchX=null;
+    startGallery();
+  },{passive:true});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)stopGallery();else startGallery()});
+
+  var consultTrigger=document.getElementById('contactUs');
+  var consultModal=document.getElementById('consultModal');
+  var consultClose=document.getElementById('consultClose');
+  var consultBackdrop=document.getElementById('consultBackdrop');
+  function openConsult(){
+    stopGallery();
+    consultModal.hidden=false;
+    consultClose.focus();
+  }
+  function closeConsult(){
+    if(consultModal.hidden)return;
+    consultModal.hidden=true;
+    consultTrigger.focus();
+    startGallery();
+  }
+  consultTrigger.addEventListener('click',openConsult);
+  consultClose.addEventListener('click',closeConsult);
+  consultBackdrop.addEventListener('click',closeConsult);
+  document.addEventListener('keydown',function(event){
+    if(consultModal.hidden)return;
+    if(event.key==='Escape'){
+      event.preventDefault();
+      closeConsult();
+    }else if(event.key==='Tab'){
+      event.preventDefault();
+      consultClose.focus();
+    }
+  });
+  startGallery();
+})();
+</script>
 </body>
 </html>
