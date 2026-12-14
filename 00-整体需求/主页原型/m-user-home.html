@@ -3,170 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
 <title>移动用户端 · 首页 · 英莱达资管</title>
 <link rel="stylesheet" href="assets/app.css">
 <style>
-  /* 页面级补充样式（仅使用 app.css 已定义的 CSS 变量取色） */
-  .u-top{display:flex;align-items:center;gap:6px;background:var(--panel);border-bottom:1px solid var(--line);padding:46px 14px 10px;flex-shrink:0}
-  .u-top .u-loc{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--ink2);flex-shrink:0}
-  .u-top .u-loc svg{width:15px;height:15px}
-  .u-top .u-tt{flex:1;text-align:center;font-size:16px;font-weight:600}
-  .u-top .u-entry{flex-shrink:0;font-size:12px;color:var(--brand)}
-  /* 浅色顶栏下的切换演示端按钮适配（默认深色头部用半透明白，此处改灰底深图标） */
-  .u-top .esw summary{background:var(--line2);color:var(--ink2)}
-  .u-top .esw[open] summary{background:#e2e8f2;color:var(--ink)}
-  .u-search{margin:10px 14px 0;background:var(--line2);border-radius:999px;padding:9px 14px;display:flex;align-items:center;gap:8px;color:var(--ink3);font-size:13px;flex-shrink:0}
-  .u-search svg{width:16px;height:16px;flex-shrink:0}
-  .m-banner.banner-brand{background:linear-gradient(120deg,var(--brand),var(--cyan))}
-  .m-apps .ap{position:relative}
-  .m-apps .ap .ai svg{width:26px;height:26px}
-  .m-apps .ap .ab{position:absolute;top:-3px;right:12px;min-width:15px;height:15px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 4px}
-  .m-apps .ap .ai.b{background:var(--brand-bg);color:var(--brand)}
-  .m-apps .ap .ai.g{background:var(--green-bg);color:var(--green)}
-  .m-apps .ap .ai.o{background:var(--orange-bg);color:var(--orange)}
-  .m-apps .ap .ai.c{background:var(--cyan-bg);color:var(--cyan)}
-  .m-apps .ap .ai.r{background:var(--red-bg);color:var(--red)}
-  .m-apps .ap .ai.p{background:var(--purple-bg);color:var(--purple)}
-  .m-room .pic.p1{background:linear-gradient(135deg,var(--brand),var(--purple))}
-  .m-room .pic.p2{background:linear-gradient(135deg,var(--cyan),var(--green))}
-  .m-room .pic.p3{background:linear-gradient(135deg,var(--orange),var(--red))}
-  .m-sec .note{margin-top:12px}
-  /* 白色顶栏下 demo-mark 反色 */
-  .demo-mark{color:var(--ink3);border-color:var(--line)}
-  /* 画板 iframe 无缝嵌入模式（?embed=1）：去手机壳与舞台底 */
-  body.embed{display:block;padding:0;min-height:auto;background:transparent}
-  body.embed .cap{display:none}
-  body.embed .device{gap:0}
-  body.embed .phone{width:100%;height:100vh;border:0;border-radius:0;box-shadow:none}
-  body.embed .notch{display:none}
-  body.embed .demo-mark{display:none}
+/* 用户端「清爽海蓝」页面主题：仅覆盖当前页面，不改共享 app.css */
+:root{--brand:#2f6bff;--brand-d:#1f4fcc;--brand-bg:#e8efff;--paper:#f3f6fc;--line:#d9e4f5;--line2:#e7edf7;--cyan:#159db1;--cyan-bg:#e5f6fa}
+.screen{background:var(--paper)}
+.u-top{display:flex;align-items:center;gap:6px;background:#eaf1ff;border-bottom:1px solid #d9e5fb;padding:46px 14px 10px;flex-shrink:0}
+.u-top .u-loc{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--brand-d);font-weight:600;flex-shrink:0}
+.u-top .u-loc svg{width:15px;height:15px}
+.u-top .u-tt{flex:1;text-align:center;font-size:16px;font-weight:700;color:var(--navy)}
+.u-top .u-entry{flex-shrink:0;font-size:12px;color:var(--brand)}
+.u-top .esw summary{background:#dce8ff;color:var(--brand-d)}
+.u-top .esw[open] summary{background:#cbdcff;color:var(--navy)}
+.u-search{margin:10px 14px 0;background:#fff;border:1px solid #dbe6f8;border-radius:999px;padding:9px 14px;display:flex;align-items:center;gap:8px;color:#65748b;font-size:13px;flex-shrink:0}
+.u-search svg{width:16px;height:16px;flex-shrink:0;color:var(--brand)}
+.m-sec{border:1px solid #e2eaf7;box-shadow:0 4px 14px rgba(31,79,204,.045)}
+/* 服务按钮：统一更大的图标触点、柔和层次与明确按压反馈 */
+.m-apps .ap{position:relative;gap:9px;padding:4px 0;border-radius:12px;transition:transform .15s}
+.m-apps .ap .ai{width:56px;height:56px;border-radius:18px;border:1px solid rgba(47,107,255,.08);box-shadow:0 5px 12px rgba(31,79,204,.07)}
+.m-apps .ap .ai svg{width:28px;height:28px;stroke-width:1.8}
+.m-apps .ap .at{color:#273b5a;font-weight:500}
+.m-apps .ap:active{transform:scale(.97)}
+.m-apps .ap:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.m-apps .ap .ab{position:absolute;top:-3px;right:12px;min-width:15px;height:15px;border-radius:8px;background:var(--red);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;padding:0 4px;box-shadow:0 0 0 2px #fff}
+.m-apps .ap .ai.b{background:var(--brand-bg);color:var(--brand)}
+.m-apps .ap .ai.g{background:var(--green-bg);color:var(--green)}
+.m-apps .ap .ai.o{background:var(--orange-bg);color:var(--orange)}
+.m-apps .ap .ai.c{background:var(--cyan-bg);color:var(--cyan)}
+.m-apps .ap .ai.r{background:var(--red-bg);color:var(--red)}
+.m-apps .ap .ai.p{background:var(--purple-bg);color:var(--purple)}
+/* 首页底部导航：圆角选中底板，非选中项保持安静 */
+.m-tab{height:62px;padding:5px 8px 4px;background:rgba(255,255,255,.98);border-top:1px solid #dce6f5}
+.m-tab .ti{margin:0 4px;border-radius:12px;color:#7a879b;gap:2px;transition:background .15s,color .15s}
+.m-tab .ti svg{width:23px;height:23px;stroke-width:1.8}
+.m-tab .ti.on{color:var(--brand-d);background:var(--brand-bg);font-weight:600}
+.m-tab .ti:not(.on):hover{background:#f3f6fc;color:#4d6181}
+.m-room .pic{background:#e8eef8}
+.m-room .pic>img{display:block;width:100%;height:100%;object-fit:cover}
+.m-room .pic .tag{box-shadow:0 1px 3px rgba(15,28,51,.12)}
+.m-room .t{color:var(--navy)}
+.m-room .p{color:#b42318}
+.m-sec .note{margin-top:12px}
+.demo-mark{color:var(--ink3);border-color:var(--line)}
+/* 画板 iframe 无缝嵌入模式（?embed=1）：去手机壳与舞台底 */
+body.embed{display:block;padding:0;min-height:auto;background:transparent}
+body.embed .cap{display:none}
+body.embed .device{gap:0}
+body.embed .phone{width:100%;height:100vh;border:0;border-radius:0;box-shadow:none}
+body.embed .notch{display:none}
+body.embed .demo-mark{display:none}
 </style>
 </head>
 <body class="stage">
 <script>
-  if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');
+if(/[?&]embed=1/.test(location.search))document.body.classList.add('embed');
 </script>
-
 <div class="device">
-  <div class="cap">用户端 · 首页</div>
-  <div class="phone">
-    <div class="notch"></div>
-
-    <div class="screen">
-
-      <!-- 白色顶栏 -->
-      <div class="u-top">
-        <div class="u-loc">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.5-5.5-6.5-10a6.5 6.5 0 1 1 13 0c0 4.5-6.5 10-6.5 10z"/><circle cx="12" cy="11.5" r="2.4"/></svg>
-          滨江科创园区 ▾
-        </div>
-        <div class="u-tt">英莱达公寓</div>
-        <details class="esw">
-          <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h11l-3.5-3.5"/><path d="M17 16H6l3.5 3.5"/></svg></summary>
-          <div class="esw-menu">
-            <a href="pc-home.html">PC 管理端</a>
-            <a href="m-admin-home.html">移动管理端</a>
-          </div>
-        </details>
-      </div>
-
-      <!-- 搜索框 -->
-      <div class="u-search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5l-4-4"/></svg>
-        搜索公寓 / 户型 / 价格
-      </div>
-
-      <!-- 轮播 -->
-      <div class="m-banner banner-brand">
-        <div class="bt">品质公寓 · 拎包入住</div>
-        <div class="bs">滨江/高新多片区可选&nbsp;&nbsp;押一付一</div>
-        <div class="dots"><i class="on"></i><i></i><i></i></div>
-      </div>
-
-      <!-- 公告条 -->
-      <div class="m-notice">
-        <span class="lb">公告</span>
-        <span>9 月租金账单已生成，请登录后及时缴纳</span>
-      </div>
-
-      <!-- 我的服务 7 宫格（V1.2：续租/退租申请入口已移除，仅保留「我的合同」） -->
-      <div class="m-sec">
-        <div class="st">我的服务</div>
-        <div class="m-apps">
-          <a class="ap" href="../../02-片区管理/原型/m-user-myrooms.html" style="color:inherit">
-            <div class="ai b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/><circle cx="12" cy="11.5" r="2"/><path d="M12 13.5V17"/><path d="M12 16h1.8"/></svg></div>
-            <div class="at">我的房源</div>
-          </a>
-          <a class="ap" href="../../08-物业报修/原型/m-user-repair-list.html" style="color:inherit">
-            <div class="ai b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.3 5.3a4.8 4.8 0 0 0-6.4 6.4L3.5 17.1v3.4h3.4l5.4-5.4a4.8 4.8 0 0 0 6.4-6.4l-3 3-2.2-.8-.8-2.2 2.6-3.4z"/></svg></div>
-            <div class="at">在线报修</div>
-          </a>
-          <a class="ap" href="../../05-合同管理/原型/m-user-contract-list.html" style="color:inherit">
-            <div class="ai g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h8L18 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V4.5A1.5 1.5 0 0 1 6.5 3z"/><path d="M14.5 3v3.5H18"/><path d="M8.5 11.5h7M8.5 15h7M8.5 18.5h4"/></svg></div>
-            <div class="at">我的合同</div>
-          </a>
-          <a class="ap" href="../../03-收费管理（APP）/用户端/原型/m-user-bills.html" style="color:inherit">
-            <div class="ai o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h13V21l-2.2-1.6L14 21l-2-1.6L10 21l-2.3-1.6L5.5 21z"/><path d="M9 7.5l3 3.8 3-3.8"/><path d="M12 11.3v4.2"/><path d="M10 12.8h4M10 14.6h4"/></svg></div>
-            <div class="at">待缴账单</div>
-            <span class="ab">1</span>
-          </a>
-          <a class="ap" href="../../06-智能设备/原型/m-user-meter.html" style="color:inherit">
-            <div class="ai c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5L5 13.5h5.5L10 21.5l8.5-11H13l.5-8z"/></svg></div>
-            <div class="at">水电查询</div>
-          </a>
-          <a class="ap" href="../../03-收费管理（APP）/用户端/原型/m-user-voucher.html" style="color:inherit">
-            <div class="ai p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5a2.5 2.5 0 0 1 0 5V17a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2v-2.5a2.5 2.5 0 0 1 0-5V7a2 2 0 0 0-2-2h-15a2 2 0 0 0-2 2z"/><path d="M14.5 7v2.2M14.5 10.9v2.2M14.5 14.8V17"/><path d="M6 10h4M6 14h4"/></svg></div>
-            <div class="at">凭证申请</div>
-          </a>
-          <div class="ap">
-            <div class="ai g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5a8 8 0 0 1 16 0"/><rect x="3" y="13.5" width="4" height="6" rx="2"/><rect x="17" y="13.5" width="4" height="6" rx="2"/><path d="M19 19.5c0 1.5-1.8 2-4 2h-1.5"/></svg></div>
-            <div class="at">联系管家</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 精选公寓房源 -->
-      <div class="m-sec">
-        <div class="st">精选公寓房源<span class="more">更多 ›</span></div>
-
-        <a class="m-room" href="../../02-片区管理/原型/m-user-room.html" style="color:inherit">
-          <div class="pic p1"><span class="tag free">可预订</span></div>
-          <div class="grow">
-            <div class="t">滨江青年公寓 · 一室一厅</div>
-            <div class="s">45㎡ · 朝南 · 精装</div>
-            <div class="p num">¥1,850<small>/月</small></div>
-          </div>
-        </a>
-
-        <a class="m-room" href="../../02-片区管理/原型/m-user-room.html" style="color:inherit">
-          <div class="pic p2"><span class="tag red">热租中</span></div>
-          <div class="grow">
-            <div class="t">高新人才公寓 · 单间</div>
-            <div class="s">32㎡ · 近地铁</div>
-            <div class="p num">¥1,380<small>/月</small></div>
-          </div>
-        </a>
-
-        <a class="m-room" href="../../02-片区管理/原型/m-user-room.html" style="color:inherit">
-          <div class="pic p3"><span class="tag free">可预订</span></div>
-          <div class="grow">
-            <div class="t">大学城学府公寓 · 两室一厅</div>
-            <div class="s">68㎡ · 整租</div>
-            <div class="p num">¥2,600<small>/月</small></div>
-          </div>
-        </a>
-
-        <div class="note">用户端本期仅做房源展示与入口预留，详情功能随后续模块完善</div>
-      </div>
-
-    </div>
-
-    <!-- 底部 Tab（共享组件 m-tab.js 渲染，见 原型对接规范.md §7） -->
-    <div class="m-tab" id="amsTab" data-variant="user" data-active="home"></div>
-
-  </div>
+<div class="cap">用户端 · 首页</div>
+<div class="phone">
+<div class="notch"></div>
+<div class="screen">
+<div class="u-top">
+<div class="u-loc">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s-6.5-5.5-6.5-10a6.5 6.5 0 1 1 13 0c0 4.5-6.5 10-6.5 10z"/><circle cx="12" cy="11.5" r="2.4"/></svg>
+滨江科创园区 ▾
 </div>
-
+<div class="u-tt">英莱达公寓</div>
+<details class="esw">
+<summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8h11l-3.5-3.5"/><path d="M17 16H6l3.5 3.5"/></svg></summary>
+<div class="esw-menu">
+<a href="pc-home.html">PC 管理端</a>
+<a href="m-admin-home.html">移动管理端</a>
+</div>
+</details>
+</div>
+<div class="u-search">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20.5 20.5l-4-4"/></svg>
+搜索公寓 / 户型 / 价格
+</div>
+<div class="m-sec">
+<div class="st">我的服务</div>
+<div class="m-apps">
+<a class="ap" href="../../02-片区管理/原型/m-user-myrooms.html" style="color:inherit">
+<div class="ai b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5"/><path d="M6 9.5V20h12V9.5"/><circle cx="12" cy="11.5" r="2"/><path d="M12 13.5V17"/><path d="M12 16h1.8"/></svg></div>
+<div class="at">我的房源</div>
+</a>
+<a class="ap" href="../../08-物业报修/原型/m-user-repair-list.html" style="color:inherit">
+<div class="ai b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15.3 5.3a4.8 4.8 0 0 0-6.4 6.4L3.5 17.1v3.4h3.4l5.4-5.4a4.8 4.8 0 0 0 6.4-6.4l-3 3-2.2-.8-.8-2.2 2.6-3.4z"/></svg></div>
+<div class="at">在线报修</div>
+</a>
+<a class="ap" href="../../05-合同管理/原型/m-user-contract-list.html" style="color:inherit">
+<div class="ai g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h8L18 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5 20V4.5A1.5 1.5 0 0 1 6.5 3z"/><path d="M14.5 3v3.5H18"/><path d="M8.5 11.5h7M8.5 15h7M8.5 18.5h4"/></svg></div>
+<div class="at">我的合同</div>
+</a>
+<a class="ap" href="../../03-收费管理（APP）/用户端/原型/m-user-bills.html" style="color:inherit">
+<div class="ai o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5h13V21l-2.2-1.6L14 21l-2-1.6L10 21l-2.3-1.6L5.5 21z"/><path d="M9 7.5l3 3.8 3-3.8"/><path d="M12 11.3v4.2"/><path d="M10 12.8h4M10 14.6h4"/></svg></div>
+<div class="at">待缴账单</div>
+<span class="ab">1</span>
+</a>
+<a class="ap" href="../../06-智能设备/原型/m-user-meter.html" style="color:inherit">
+<div class="ai c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5L5 13.5h5.5L10 21.5l8.5-11H13l.5-8z"/></svg></div>
+<div class="at">水电查询</div>
+</a>
+<a class="ap" href="../../03-收费管理（APP）/用户端/原型/m-user-voucher.html" style="color:inherit">
+<div class="ai p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5a2.5 2.5 0 0 1 0 5V17a2 2 0 0 0 2 2h15a2 2 0 0 0 2-2v-2.5a2.5 2.5 0 0 1 0-5V7a2 2 0 0 0-2-2h-15a2 2 0 0 0-2 2z"/><path d="M14.5 7v2.2M14.5 10.9v2.2M14.5 14.8V17"/><path d="M6 10h4M6 14h4"/></svg></div>
+<div class="at">凭证申请</div>
+</a>
+<div class="ap">
+<div class="ai g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5a8 8 0 0 1 16 0"/><rect x="3" y="13.5" width="4" height="6" rx="2"/><rect x="17" y="13.5" width="4" height="6" rx="2"/><path d="M19 19.5c0 1.5-1.8 2-4 2h-1.5"/></svg></div>
+<div class="at">联系管家</div>
+</div>
+</div>
+</div>
+<div class="m-sec">
+<div class="st">精选公寓房源<span class="more">更多 ›</span></div>
+<a class="m-room" href="../../02-片区管理/原型/m-user-room.html" style="color:inherit">
+<div class="pic p1"><img src="../../02-片区管理/原型/assets/room-bedroom.svg" alt="滨江青年公寓卧室实景"></div>
+<div class="grow">
+<div class="t">滨江青年公寓 · 一室一厅</div>
+<div class="s">45㎡ · 朝南 · 精装</div>
+<div class="p num">¥1,850<small>/月</small></div>
+</div>
+</a>
+<a class="m-room" href="../../02-片区管理/原型/m-user-room.html" style="color:inherit">
+<div class="pic p2"><img src="../../02-片区管理/原型/assets/room-living.svg" alt="高新人才公寓客厅实景"></div>
+<div class="grow">
+<div class="t">高新人才公寓 · 单间</div>
+<div class="s">32㎡ · 近地铁</div>
+<div class="p num">¥1,380<small>/月</small></div>
+</div>
+</a>
+<a class="m-room" href="../../02-片区管理/原型/m-user-room.html" style="color:inherit">
+<div class="pic p3"><img src="../../02-片区管理/原型/assets/room-lobby.svg" alt="大学城学府公寓公共区域实景"></div>
+<div class="grow">
+<div class="t">大学城学府公寓 · 两室一厅</div>
+<div class="s">68㎡ · 整租</div>
+<div class="p num">¥2,600<small>/月</small></div>
+</div>
+</a>
+</div>
+</div>
+<div class="m-tab" id="amsTab" data-variant="user" data-active="home"></div>
+</div>
+</div>
 <script src="assets/m-tab.js"></script>
 </body>
 </html>
